@@ -33,3 +33,27 @@ With the separate node lockfile, run `cargo test --locked --manifest-path node/C
 ## Compiler comparison · Low · Measured regression
 
 On unchanged order source 749ec034 and upstream 87ad26c7, follow the [independent reproduction](docs/COMPILER_COMPARISON.md) to compare public 1f465296 with local 3ebcd53b. The desired outcome is stable or lower cost at equal coverage, with any additional checks explained. All 29 translated exit codes match the public ones. The later compiler adds 16 ELF bytes and 532 group cycles in total, while peak stack falls by 16 bytes. The separate iCKB settlement adds 21 DEX cycles. The public snapshot correctly rejects the later output. Compare the lowering and generated code for the smallest increasing case and the cancellation case before attributing these changes to any particular compiler pass. Keep the protocol revision and Rust binary fixed.
+
+## Exit compatibility inventory · Medium · Open
+
+Run `./scripts/check.sh` with compiler `1f465296` and the pinned dependencies. Inspect the [paired observations](docs/orders.json) for the [order, payment and owner cancellation](src/order.cell). For example, `fungible one short` returns 7 upstream and 5 in the translation. A client using the upstream numeric error table would need a stable way to distinguish these failures. All 29 verdicts agree, but 15 of 17 rejections have different numbers. The two payment failures in rows 2 and 5 return distinct Rust codes. Both reach the same translated error.
+
+Rows below are one-based positions in the paired array. Only differing exits are shown. Preserve the observed number and check the failing condition using the trace and the matching artifact before assigning a business meaning. See the [cross-project SDK issue candidate](docs/ISSUE_EXIT_DIAGNOSTICS.md).
+
+| Row | Fixture | Upstream exit | Translated exit |
+| ---: | --- | ---: | ---: |
+| 2 | `fungible one short` | 7 | 5 |
+| 4 | `principal missing` | 7 | 5 |
+| 5 | `price plus principal overflows` | 10 | 5 |
+| 7 | `NFT one short` | 8 | 5 |
+| 8 | `wide NFT quote` | 8 | 5 |
+| 10 | `token one short` | 12 | 5 |
+| 12 | `wrong unit` | 11 | 5 |
+| 13 | `no unit` | 11 | 5 |
+| 15 | `receiver bit` | 9 | 5 |
+| 16 | `reserved bit` | 9 | 5 |
+| 18 | `owner encoding` | 4 | 5 |
+| 19 | `recipient differs` | 6 | 5 |
+| 25 | `bad setup before cancellation` | 9 | 5 |
+| 27 | `payment at wrong index` | 6 | 5 |
+| 28 | `no output at selected index` | 1 | 3 |
