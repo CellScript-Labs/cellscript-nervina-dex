@@ -2,9 +2,13 @@
 
 ## Evidence boundary · High · Open
 
-Run `./scripts/check.sh` and examine the [10 selected cases](docs/measurements.json). The independent checker accepts this artifact. The acceptance target also requires the complete original ABI, paired transactions, both assurance modes and a signed node replay. This is a Type-group test of the single-order CKB branch with a 53-byte owner Script. It assumes no owner input. Variable owner args, cancellation, the first matching Lock position, setup with unit type hash, xUDT transfers and the actual Lock entry are outstanding. Disallowed receiver and invalid setup behavior need separate coverage.
+Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). A real token validator, both assurance modes and signed node replay remain open.
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
+
+## Variable Lock arguments · Medium · SDK integration
+
+At compiler 1f465296 run `./scripts/check.sh` and compare `src/order.cell` with `target/artifacts/order.elf.meta.json`. The Lock has zero typed arguments. Its variable-length nested owner Script, big-endian price and conditional hash are decoded through raw context reads. The generic ABI cannot infer these application fields from the zero-parameter entry. The fixture must encode the payload manually. A general checked view over variable-length Molecule fields with explicit byte order could let callers share the same schema. This is an authoring limitation in this implementation. No checker error is inferred.
 
 ## Native library feature selection · High · Open
 

@@ -5,12 +5,16 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["main"] {
+    for name in ["main", "order"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program =
-            cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify").unwrap_or_else(|e| panic!("{src}: {e}"));
+        let program = if name == "order" {
+            cellscript::compile_file_with_entry_lock(src.as_str(), opts, "unlock")
+        } else {
+            cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify")
+        }
+        .unwrap_or_else(|e| panic!("{src}: {e:?}"));
         program.write_to_path(&file).unwrap();
         let meta = program.default_metadata_path(&file);
         program.write_metadata_to_path(&meta).unwrap();

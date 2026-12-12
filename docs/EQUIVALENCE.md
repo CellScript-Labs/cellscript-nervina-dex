@@ -10,7 +10,11 @@ A sale quotes a big-endian u128 amount in the Lock arguments. The experiment rea
 
 Rust dex-lock and sudt are separate binaries. The currency branch also relies on an external token Type script. No original code is vendored.
 
-## Experiment
+## Native Lock
+
+See the [29-case order Lock comparison](ORDER_LOCK.md) for paired Rust and CellScript costs and replay of the three successful orders from the upstream suite.
+
+## Earlier Type-group experiment
 
 Run `./scripts/check.sh` on Linux x86-64. The pinned compiler is `1f465296`, Rust is 1.97.1. Cargo.lock selects ckb-testtool 1.1.1, ckb-script 1.1.0 and ckb-vm 0.24.14. [The fixture](../tests/replay.rs) constructs deterministic cells, code dependencies and witnesses. It checks whole-transaction Script verification and independently replays the selected Type group. Reports require equal scheduler and traced cycles and exits, and verify the exact executing ELF by SHA-256. Each group has one VM and a 100,000,000-cycle measurement ceiling.
 
@@ -26,6 +30,6 @@ The stack measurement is maximum displacement after argv setup. Touched memory c
 
 ## Acceptance boundary
 
-This is a Type-group test of the single-order CKB branch with a 53-byte owner Script. It assumes no owner input. Variable owner args, cancellation, the first matching Lock position, setup with unit type hash, xUDT transfers and the actual Lock entry are outstanding. Disallowed receiver and invalid setup behavior need separate coverage.
+The earlier Type-group experiment assumes a 53-byte owner Script, no owner input and CKB settlement. Only the separate Lock experiment covers variable owner arguments, owner inputs, the first matching position, token payments and invalid setup.
 
 The independent checker admits structural artifact evidence. Strict ProofPlan issue counts are metadata checks. Review context reads, lifecycle effects and process effects in `target/artifacts/*.elf.meta.json`. No Developer or Architect ProtocolBundle acceptance, signed node run, production authorization, audit or mainnet identity is claimed. A new ELF can change the code hash, Script group identity, dependency path and signing message. A synthetic script hash is fixture-specific. See the [handover checklist](HANDOVER.md).

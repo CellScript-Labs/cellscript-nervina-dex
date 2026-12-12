@@ -1,6 +1,6 @@
 # Nervina DEX in CellScript
 
-**Experimental research.** A partial translation with 10 CellScript CKB-VM scenarios. Paired original-binary replay is outstanding. Do not use these artifacts to control funds.
+**Experimental research.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -24,17 +24,18 @@ Until such an arrangement is established, this repository remains an independent
 
 A sale quotes a big-endian u128 amount in the Lock arguments. The experiment reads the real serialized input Lock, compares the embedded owner Script with the output Lock, distinguishes fungible principal return from an NFT sale and checks exact, short, excess and wide payments.
 
-[CellScript source](src/main.cell) · [Original entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
+[Order Lock](src/order.cell) · [Paired replay](docs/ORDER_LOCK.md) · [Original entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
 
-This is a Type-group test of the single-order CKB branch with a 53-byte owner Script. It assumes no owner input. Variable owner args, cancellation, the first matching Lock position, setup with unit type hash, xUDT transfers and the actual Lock entry are outstanding. Disallowed receiver and invalid setup behavior need separate coverage.
+The Lock checks owner cancellation, payment position and optional token settlement. The paired fixtures isolate those rules. They do not establish token conservation, owner signature verification or a deployable exchange. The earlier ten-case Type-group experiment remains separate.
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, a C toolchain and standard build tools. The first run needs network access.
+On Linux x86-64, install Git, Bash, Rust via rustup, Clang and LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
+rustup toolchain install nightly-2023-12-04 --profile minimal --target riscv64imac-unknown-none-elf
 ./scripts/check.sh
 ```
 
-The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.
+The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The Lock replay compares `target/orders.json` with [paired rows](docs/orders.json). The Type replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.

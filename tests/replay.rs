@@ -162,3 +162,6 @@ fn scenarios() -> Vec<Case> {
         Case { lock_args: vec![0; 16], ..case("truncated amount", false) },
     ]
 }
+
+#[path = "support/orders.rs"]
+mod orders;
