@@ -1,6 +1,6 @@
 # Nervina DEX in CellScript
 
-**Experimental research.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Do not use these artifacts to control funds.
+**Experimental research.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -24,9 +24,9 @@ Until such an arrangement is established, this repository remains an independent
 
 A sale quotes a big-endian u128 amount in the Lock arguments. The experiment reads the real serialized input Lock, compares the embedded owner Script with the output Lock, distinguishes fungible principal return from an NFT sale and checks exact, short, excess and wide payments.
 
-[Order Lock](src/order.cell) · [Paired replay](docs/ORDER_LOCK.md) · [Original entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
+[Order Lock](src/order.cell) · [Paired replay](docs/ORDER_LOCK.md) · [Signed node replay](docs/SIGNED_NODE.md) · [Original entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
 
-The Lock checks owner cancellation, payment position and optional token settlement. The paired fixtures isolate those rules. They do not establish token conservation, owner signature verification or a deployable exchange. The earlier ten-case Type-group experiment remains separate.
+The Lock checks owner cancellation, payment position and optional token settlement. The paired fixtures isolate those rules. They do not establish token conservation, owner signature verification or a deployable exchange. The separate node replay uses real secp256k1 signature Locks. The earlier ten-case Type-group experiment remains separate.
 
 ## Reproduce
 

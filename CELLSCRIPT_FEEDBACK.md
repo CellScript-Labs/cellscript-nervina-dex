@@ -2,7 +2,7 @@
 
 ## Evidence boundary · High · Open
 
-Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). A real token validator, both assurance modes and signed node replay remain open.
+Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). [Signed native settlement](docs/SIGNED_NODE.md) now passes. A real token validator, signed token settlement and both assurance modes remain open.
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 
@@ -21,3 +21,11 @@ See the [unfiled issue candidate and minimal reproducer](https://github.com/Cell
 ## Wide amount costs · Medium · Measured
 
 With compiler 1f465296, compare the [amount decoding experiment](docs/ORDER_LOCK.md#amount-decoding-experiment) against its previous commit. In the exact wide payment test the byte loop used 53,150 cycles. The two u64 reads used 41,046. The original Rust program used 37,898. These are selected group costs, including decoding the other Lock arguments. The expectation is that a checked fixed-width value has an efficient idiomatic load. Document a bounds-checked u128 pattern and investigate coalescing provably contiguous reads when their errors and gas behavior permit it. No language change specific to trading is needed.
+
+## Diagnostic compatibility · Medium · Confirmed
+
+At 1f465296, run `./scripts/node.sh` or inspect the [paired receipts](docs/signed.json). An underpayment by one shannon reaches input 0 on both sides. The Rust application returns code 7 and the CellScript guard returns 5. Callers expecting the upstream numeric error need a mapping. Preserve the failing predicate and its source map in client diagnostics. The protocol accepts and rejects the same examples. No production error ABI is claimed.
+
+## Native host warning · Low · Open
+
+With the separate node lockfile, run `cargo test --locked --manifest-path node/Cargo.toml` on Rust 1.97.1 after preparation. Compiler 1f465296 emits a deprecated GenericArray::as_slice warning in src/cli/commands.rs at line 1402. Expect a warning-free downstream build. Review the digest comparison against the supported generic-array version.

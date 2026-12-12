@@ -17,3 +17,5 @@ root=$PWD
   CAPSULE_TEST_ENV=debug cargo +1.97.1 test --locked -p tests --lib _success | tee "$root/target/upstream-success.log"
   grep -Fq 'test result: ok. 3 passed;' "$root/target/upstream-success.log"
 )
+
+cargo test --locked --manifest-path node/Cargo.toml
