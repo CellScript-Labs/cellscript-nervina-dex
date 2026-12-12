@@ -99,11 +99,15 @@ fn run(elf: &[u8], case: Order) -> Value {
 }
 
 fn execute(elf: &[u8], case: Order, encoding: Encoding) -> Value {
+    execute_with_decoy(elf, case, encoding, vec![0x32; case.owner_args_len])
+}
+
+fn execute_with_decoy(elf: &[u8], case: Order, encoding: Encoding, decoy_args: Vec<u8>) -> Value {
     use Variation::*;
     let mut ctx = Context::new_with_deterministic_rng();
     let aux = ctx.deploy_cell(ALWAYS_SUCCESS.clone());
     let owner = ctx.build_script(&aux, vec![0x31; case.owner_args_len].into()).unwrap();
-    let decoy = ctx.build_script(&aux, vec![0x32; case.owner_args_len].into()).unwrap();
+    let decoy = ctx.build_script(&aux, decoy_args.into()).unwrap();
     let unit = ctx.build_script(&aux, Bytes::from_static(b"unit")).unwrap();
     let other_unit = ctx.build_script(&aux, Bytes::from_static(b"other-unit")).unwrap();
     let mut native = owner.calc_script_hash().as_slice().to_vec();
@@ -179,11 +183,7 @@ fn execute(elf: &[u8], case: Order, encoding: Encoding) -> Value {
 fn original_and_translated_order_lock() {
     let program = cellscript::compile_file_with_entry_lock(
         "src/order.cell",
-        cellscript::CompileOptions {
-            target: Some("riscv64-elf".into()),
-            target_profile: Some("ckb".into()),
-            ..Default::default()
-        },
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
         "unlock",
     )
     .unwrap();
@@ -217,10 +217,7 @@ fn native_terms() {
     let mut rows = vec![];
     let mut excluded = vec![];
     for spec in fixtures() {
-        if matches!(
-            spec.change,
-            Variation::InvalidOwner | Variation::ShortPrice | Variation::ShortUnit | Variation::TrailingArgs
-        ) {
+        if matches!(spec.change, Variation::InvalidOwner | Variation::ShortPrice | Variation::ShortUnit | Variation::TrailingArgs) {
             excluded.push(spec.name);
             continue;
         }
@@ -248,4 +245,30 @@ fn native_terms() {
     std::fs::write("target/native-orders.json", serde_json::to_string_pretty(&evidence).unwrap() + "\n").unwrap();
     let saved: Value = serde_json::from_slice(&std::fs::read("docs/native-orders.json").unwrap()).unwrap();
     assert_eq!(evidence, saved);
+}
+
+#[test]
+fn native_owner_comparison_cost() {
+    let elf = std::fs::read("target/artifacts/native.elf").unwrap();
+    let case = Order { setup: 2, quote: WIDE - 1, tokens: WIDE, ..order("token after unrelated input", 0, Variation::Shifted) };
+    let mut ctx = Context::new_with_deterministic_rng();
+    let aux = ctx.deploy_cell(ALWAYS_SUCCESS.clone());
+    let owner = ctx.build_script(&aux, vec![0x31; 20].into()).unwrap().calc_script_hash();
+    let mut observations = vec![];
+    // Same width and setup. Only one byte in the unrelated Lock arguments changes.
+    for (first, expected_prefix, cycles) in [(0u8, 0, 14966), (128u8, 1, 14982)] {
+        let mut args = vec![0x32; 20];
+        args[..4].copy_from_slice(&[first, 0, 0, 0]);
+        let decoy = ctx.build_script(&aux, Bytes::from(args.clone())).unwrap().calc_script_hash();
+        let equal = owner.as_slice().iter().zip(decoy.as_slice()).take_while(|(x, y)| x == y).count();
+        assert_eq!(equal, expected_prefix);
+        let data = execute_with_decoy(&elf, case, Encoding::Native, args);
+        let order = hex::decode(data["script_hash"].as_str().unwrap()).unwrap();
+        assert_ne!(order[0], decoy.as_slice()[0]);
+        assert_eq!(data["group_cycles"], cycles);
+        observations.push(data);
+    }
+    for field in ["script_hash", "elf_sha256", "stack_bytes", "touched_bytes", "tx_bytes", "exit"] {
+        assert_eq!(observations[0][field], observations[1][field]);
+    }
 }

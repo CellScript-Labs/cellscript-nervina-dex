@@ -9,9 +9,15 @@ We executed this sequence twice with fresh keys on disposable CKB 0.207.0 chains
 | Program | ELF bytes | SHA-256 | Role |
 | --- | ---: | --- | --- |
 | [Original SDK test binary](https://github.com/nervosnetwork/ckb-sdk-rust/blob/1fbf3d4c9b35ef90bdb9e6621a8d26edde6325ce/src/test-data/simple_udt) | 1,696 | `b1a962cb43d88e777d9df0aa4e67270ee758d9abdd18b1c56b106a5eed149af9` | Used unchanged. The [Fiber dependency](https://github.com/nervosnetwork/fiber-scripts/blob/6bfcebfb62f2eee2af2cec881eaa795595268c58/deps/simple_udt) at the compared revision has the same bytes. |
-| [Nervina sample](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/sudt/src/main.rs) | 26,888 | `62a9b1b350b8d89ed57e8e5356a213cf787692a49776ef3b60e79c3802fc4a11` | Same source built for execution without atomic instructions. This creates a distinct deployment identity. |
+| [Nervina sample](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/sudt/src/main.rs) | 26,752 | `76ce43ec72d763172b1e482495bcd9ec68199b27895a67ef79d22ab0c38a2a83` | Same source built for execution without atomic instructions. This creates a distinct deployment identity. |
 
 The [original upstream suite](ORDER_LOCK.md) still uses its default release build. Our first issuance attempt with that 18,840-byte sample token (SHA-256 `7ae85d7a636c014cc3d3262e6e56257b9eb1f4473ab8aef1630450bd7da6ecd4`) stopped at `Outputs[0].Type` with `InvalidInstruction` at PC `0x13fa6`. The instruction word `0x140a35af` decodes as `lr.d.aq`. The [build script](../scripts/reference.sh) preserves that benchmark and builds a separate signed-test ELF with `-C target-feature=-a` and C target `rv64imc`. The DEX Lock remains unchanged. The experiments make no deployment identity claim about existing mainnet assets.
+
+### Reproducing the signed deployment
+
+The no-A build retained Cargo source paths in panic strings. The [initial experiments](https://github.com/CellScript-Labs/cellscript-nervina-dex/tree/27482e2da393f1a4e153cf0286fce3740d60b0e8/docs) used a 26,888-byte build with SHA-256 `62a9b1b350b8d89ed57e8e5356a213cf787692a49776ef3b60e79c3802fc4a11`. [CI](https://github.com/CellScript-Labs/cellscript-nervina-dex/actions/runs/49018643585) produced `e3581eda9fa7b75185a13884063422fd7e102dcdb6d3a79e355d5632ffad846d` from the same source. Mapping only the local Cargo home to the runner prefix reproduced that hash. The signed replay rejected it before inserting the deployment.
+
+The build now remaps the Cargo home to `/cargo` only for the separate currency build and checks the resulting SHA-256. Two different Cargo homes reproduced the same complete ELF. We reran both deployments, each with both currencies, fresh keys, signatures, node observations and VM comparisons. The revised deployment changes the currency identity. The older results remain in Git.
 
 ## Amounts and authority
 
@@ -44,9 +50,13 @@ Each signed shortfall moves the missing unit to buyer change. The wrong-unit con
 
 | Fill | Bytes | Original Lock | Native Lock | Currency Type | Wallet | Total cycles |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| SDK, A | 1,087 | 45,272 | 16,822 | 7,181 | 1,688,211 | 1,757,486 |
-| Nervina, A | 1,087 | 45,272 | 16,822 | 26,327 | 1,703,491 | 1,791,912 |
+| SDK, A | 1,087 | 45,272 | 16,822 | 7,181 | 1,717,744 | 1,787,019 |
+| Nervina, A | 1,087 | 45,272 | 16,838 | 26,278 | 1,727,466 | 1,815,854 |
+| SDK, B | 1,087 | 45,272 | 16,822 | 7,181 | 1,703,424 | 1,772,699 |
+| Nervina, B | 1,087 | 45,272 | 16,822 | 26,278 | 1,693,337 | 1,781,709 |
 
-The same two order groups retain their cycle counts in run B. The SDK Type again uses 7,181 cycles. The Nervina sample uses 26,312, a 15-cycle difference with the same ELF and different transaction identities. The instruction responsible remains unresolved. The [two-mode bundle check](../research/mixed-bundle/) separately reconstructs both run A fills with the original asset Type, wallet witnesses and all four dependencies. It admits only the native Lock artifact.
+In Nervina A the original order Lock hash begins with `160a` and the owner hash in the native order begins with `167f`. Only that pair shares the first byte. The native Lock scans the signer hashes and checks each against its owner. A [controlled test](../tests/support/orders.rs) varies one byte of a helper Lock argument. With the same terms, Script identity, transaction size and successful outcome, the first mismatching byte moves from position 0 to 1. The native group uses 14,966 and 14,982 cycles. This reproduces the 16-cycle increment without any compiler change. It does not explain an earlier 15-cycle variation inside the separate Rust currency program.
+
+The [two-mode bundle check](../research/mixed-bundle/) separately reconstructs both run A fills with the original asset Type, wallet witnesses and all four dependencies. It admits only the native Lock artifact.
 
 Follow [the repository setup](../README.md#reproduce) and run `./scripts/check.sh`. For fresh issuance and settlement, use `./scripts/node.sh` with the [node prerequisites](SIGNED_NODE.md#reproduce). The setup uses isolated test funding and zero fees. Archived deployment data omits all three programs. Offline verification requires the pinned local files and does not establish inclusion. No token Type has been translated in this study.

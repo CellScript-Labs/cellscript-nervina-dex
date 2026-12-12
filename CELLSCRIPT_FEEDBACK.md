@@ -4,9 +4,15 @@
 
 Running the upstream sample currency at `87ad26c7` on CKB 0.207.0 failed during issuance with `InvalidInstruction` at `0x13fa6`. [The asset study](docs/TOKEN_ORDERS.md#asset-programs) records the original and separately rebuilt hashes. Use `./scripts/reference.sh` and compare the default build with `target/sudt`. The latter disables atomic instructions. This upstream build constraint leaves the original exchange program unchanged. Keep executable identity and actual Type execution in the acceptance record, even when upstream host tests pass.
 
-## Fresh-key Type cost variation · Low · Open
+## Path-dependent external artifact · High · Reproduced and corrected
 
-Run `./scripts/check.sh` and inspect [A](docs/token-ledger.json) and [B](docs/token-ledger-repeat.json). Under compiler `1f465296` both order groups repeat exactly, as does the SDK currency. The same Nervina currency ELF consumes 26,327 and 26,312 cycles on fills. Use per-group observations, preserve both receipts and isolate differing execution paths before attributing the delta. No compiler regression is established.
+The no-atomic Nervina sample kept source paths in its ELF. On the [first CI](https://github.com/CellScript-Labs/cellscript-nervina-dex/actions/runs/49018643585), deployed and rebuilt code hashes differed. Remapping the Cargo source prefix reproduced the runner hash locally. [The updated build](scripts/reference.sh) normalizes the prefix to `/cargo` and requires the new SHA-256 before replay. Two independent Cargo homes produced identical bytes. The [reissued deployments](docs/TOKEN_ORDERS.md#reproducing-the-signed-deployment) retain the full artifact checks. This is an upstream toolchain dependency, separate from the CellScript bundle path issue.
+
+## Fresh-key cost variation · Low · Open
+
+The [historical sample](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/27482e2da393f1a4e153cf0286fce3740d60b0e8/docs/TOKEN_ORDERS.md) used 26,327 and 26,312 cycles in the same Rust token Type across two fills. The exact path remains unresolved. Both current observations use 26,278 with the remapped program.
+
+At compiler `1f465296` the native order uses 16,838 cycles in [Nervina A](docs/token-ledger.json) and 16,822 in [Nervina B](docs/token-ledger-repeat.json). Run `cargo test --locked --test replay orders::native_owner_comparison_cost -- --exact` after `./scripts/check.sh`. The synthetic control isolates a single additional equal byte before the first mismatch with the owner and reproduces a 16-cycle increase. Keep per-transaction cost gates and use matched inputs in compiler comparisons. No verdict changed.
 
 ## A successor Lock has no active input · Medium · Integration boundary
 
