@@ -44,6 +44,10 @@ The [first receipt](mixed-signed.json) and [second receipt](mixed-alternate.json
 
 All controls other than missing signatures are signed over their own transaction bytes. Swapping the two payment outputs invalidates both orders. The pinned node stores [Lock groups keyed by Script hash](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/script/src/types.rs#L657) and [checks the groups in iteration order](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/script/src/verify.rs#L201-L210). New makers change the hash order. The test predicts which failure comes first from the two actual Script hashes, then checks the input index, data hash and exit code. A compiler can preserve a guard order inside a group. The host controls the order between groups.
 
+## Recipe and ProtocolBundle
+
+The [two-mode replay](../research/mixed-bundle/) reconstructs both joint fills and both replacement fills byte for byte from resolved Cell ports and frozen witnesses. Each mode rejects a native entry mapped to the wallet input. The maker's cancellation creates a new native output and executes no native Lock. It stays on the external path.
+
 ## Reproduce
 
 Run `./scripts/check.sh` for offline verification and `./scripts/node.sh` for a fresh deployment with the [node prerequisites](SIGNED_NODE.md#reproduce). Each fresh run checks the actual hash order it obtains. The saved pair covers both orders. Upstream ELF bytes are omitted from the archived deployments and restored from the pinned build. The [ledger replay](../tests/support/native_ledger/mixed.rs) checks deployment hashes, independent layouts, the exact input graph, single consumption, balances, recipients, the negative proposals and actual VM cycles. The [signature replay](../node/src/receipts/mixed.rs) recovers wallet identities for the five committed application transactions and five re-signed controls per run.

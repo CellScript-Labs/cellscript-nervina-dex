@@ -1,5 +1,9 @@
 # CellScript feedback · Nervina DEX
 
+## A successor Lock has no active input · Medium · Integration boundary
+
+At `c4a998a86` run [the mixed bundle replay](research/mixed-bundle/). Both admission modes reproduce four spends exactly, including the empty order slots and 85-byte wallet witnesses. A cancellation that consumes only upstream and wallet inputs creates a native Lock on an output. Recipe correctly restricts executing Lock bindings to inputs. ProtocolBundle admission requires an artifact. Preserve an external construction path and distinguish a future deployment review from checked execution in the current transaction. Never add an artificial executing group to obtain an admission label.
+
 ## Failure order across independent Lock groups · Medium · Harness corrected
 
 Run `./scripts/check.sh` with compiler `1f465296` and inspect [both swapped-payment controls](docs/MIXED_ORDERS.md#rejections-and-failure-order). The first proposal failed at input 1 with native code 5 while an early harness assumed input 0 and Rust code 6. Two saved runs now reproduce both first failures. For the pinned node, compute the first invalid group using full Script hashes before checking the reported source, data hash and code. Keep this separate from preserving guard order inside a single compiled program. No compiler change is required for node ordering.
