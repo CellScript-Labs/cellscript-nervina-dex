@@ -22,6 +22,8 @@ Until such an arrangement is established, this repository remains an independent
 
 ## What runs today
 
+[Witness handling and review](docs/WITNESS.md) · [Recorded layouts](docs/witness.json)
+
 A sale quotes a big-endian u128 amount in the Lock arguments. The experiment reads the real serialized input Lock, compares the embedded owner Script with the output Lock, distinguishes fungible principal return from an NFT sale and checks exact, short, excess and wide payments.
 
 [Order Lock](src/order.cell) · [Paired replay](docs/ORDER_LOCK.md) · [Signed node replay](docs/SIGNED_NODE.md) · [Original entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Evidence and limits](docs/EQUIVALENCE.md) · [CellScript feedback](CELLSCRIPT_FEEDBACK.md)
