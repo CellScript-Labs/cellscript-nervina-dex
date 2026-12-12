@@ -86,7 +86,19 @@ fn fixtures() -> Vec<Order> {
     ]
 }
 
+enum Encoding {
+    Original,
+    Native,
+    Truncated(usize),
+    Trailing,
+    UnexpectedUnit,
+}
+
 fn run(elf: &[u8], case: Order) -> Value {
+    execute(elf, case, Encoding::Original)
+}
+
+fn execute(elf: &[u8], case: Order, encoding: Encoding) -> Value {
     use Variation::*;
     let mut ctx = Context::new_with_deterministic_rng();
     let aux = ctx.deploy_cell(ALWAYS_SUCCESS.clone());
@@ -94,6 +106,11 @@ fn run(elf: &[u8], case: Order) -> Value {
     let decoy = ctx.build_script(&aux, vec![0x32; case.owner_args_len].into()).unwrap();
     let unit = ctx.build_script(&aux, Bytes::from_static(b"unit")).unwrap();
     let other_unit = ctx.build_script(&aux, Bytes::from_static(b"other-unit")).unwrap();
+    let mut native = owner.calc_script_hash().as_slice().to_vec();
+    native.push(case.setup);
+    native.extend(case.quote.to_le_bytes());
+    native.extend(if case.setup & 2 == 0 { [0; 32] } else { unit.calc_script_hash().as_slice().try_into().unwrap() });
+    assert_eq!(native.len(), 81);
     let mut args = owner.as_slice().to_vec();
     args.push(case.setup);
     args.extend(case.quote.to_be_bytes());
@@ -116,6 +133,19 @@ fn run(elf: &[u8], case: Order) -> Value {
         TrailingArgs => args.extend([0xf0, 0xee]),
         _ => {}
     }
+    let args = match encoding {
+        Encoding::Original => args,
+        Encoding::Native => native,
+        Encoding::Truncated(n) => native[..n].to_vec(),
+        Encoding::Trailing => {
+            native.push(1);
+            native
+        }
+        Encoding::UnexpectedUnit => {
+            native[80] = 1;
+            native
+        }
+    };
     let code = ctx.deploy_cell(Bytes::copy_from_slice(elf));
     let dex = ctx.build_script(&code, Bytes::from(args)).unwrap();
     let inputs = match case.change {
@@ -149,7 +179,11 @@ fn run(elf: &[u8], case: Order) -> Value {
 fn original_and_translated_order_lock() {
     let program = cellscript::compile_file_with_entry_lock(
         "src/order.cell",
-        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        cellscript::CompileOptions {
+            target: Some("riscv64-elf".into()),
+            target_profile: Some("ckb".into()),
+            ..Default::default()
+        },
         "unlock",
     )
     .unwrap();
@@ -172,4 +206,46 @@ fn original_and_translated_order_lock() {
 
 fn decimal<S: serde::Serializer>(value: &u128, serializer: S) -> Result<S::Ok, S::Error> {
     serializer.serialize_str(&value.to_string())
+}
+
+// Match typed business requests. Old parser failures remain in the original suite.
+#[test]
+fn native_terms() {
+    let reference = std::fs::read("target/dex-lock").unwrap();
+    let legacy = std::fs::read("target/artifacts/order.elf").unwrap();
+    let native = std::fs::read("target/artifacts/native.elf").unwrap();
+    let mut rows = vec![];
+    let mut excluded = vec![];
+    for spec in fixtures() {
+        if matches!(
+            spec.change,
+            Variation::InvalidOwner | Variation::ShortPrice | Variation::ShortUnit | Variation::TrailingArgs
+        ) {
+            excluded.push(spec.name);
+            continue;
+        }
+        eprintln!("native terms {}", spec.name);
+        let a = run(&reference, spec);
+        let b = run(&legacy, spec);
+        let c = execute(&native, spec, Encoding::Native);
+        assert_eq!(a["exit"], spec.expected_rust_exit);
+        rows.push(json!({"fixture":spec,"upstream":a,"interoperable":b,"native":c}));
+    }
+    assert_eq!((rows.len(), excluded.len()), (25, 4));
+    let mut malformed = vec![];
+    for (name, encoding) in [
+        ("empty", Encoding::Truncated(0)),
+        ("short owner", Encoding::Truncated(31)),
+        ("short quote", Encoding::Truncated(48)),
+        ("short unit", Encoding::Truncated(80)),
+        ("trailing field", Encoding::Trailing),
+        ("unexpected unit", Encoding::UnexpectedUnit),
+    ] {
+        let result = execute(&native, order(name, 1, Variation::Normal), encoding);
+        malformed.push(json!({"case":name,"native":result}));
+    }
+    let evidence = json!({"mapped":rows,"upstream_wire_only":excluded,"native_wire_only":malformed});
+    std::fs::write("target/native-orders.json", serde_json::to_string_pretty(&evidence).unwrap() + "\n").unwrap();
+    let saved: Value = serde_json::from_slice(&std::fs::read("docs/native-orders.json").unwrap()).unwrap();
+    assert_eq!(evidence, saved);
 }

@@ -1,0 +1,35 @@
+module nervina::native_order;
+
+private fn paid_tokens(index: u64, unit: Hash, quote: u128) -> bool {
+    let payment = source::output(index);
+    if !ckb::cell_has_type(payment) { return false; }
+    if ckb::cell_type_hash(payment) != unit { return false; }
+    if ckb::cell_data_size(payment) != 16 { return false; }
+    let high = ckb::cell_data_u64_le(payment, 8) as u128;
+    let low = ckb::cell_data_u64_le(payment, 0) as u128;
+    return high * 18446744073709551616 + low >= quote;
+}
+
+// Fixed-width terms belong to the posted Cell. Wallets own their witnesses.
+public lock unlock(lock_args owner: Hash, lock_args setup: u8, lock_args quote: u128, lock_args unit: Hash) {
+    let token = setup == 2 || setup == 6;
+    require setup == 0 || setup == 4 || token;
+    if !token { require unit == Hash::zero(); }
+    let inputs = ckb::cell_count(source::input(0));
+    let mut position = inputs;
+    let order = ckb::current_script_hash();
+    for i in 0..inputs {
+        let signer = ckb::cell_lock_hash(source::input(i));
+        if signer == owner { return true; }
+        if position == inputs && signer == order { position = i; }
+    }
+    require position < inputs;
+    let payment = source::output(position);
+    require ckb::cell_lock_hash(payment) == owner;
+    if token { return paid_tokens(position, unit, quote); }
+    let paid = ckb::cell_capacity(payment) as u128;
+    if setup == 4 { return paid >= quote; }
+    let principal = ckb::cell_capacity(source::group_input(0)) as u128;
+    require paid >= principal;
+    paid - principal >= quote
+}

@@ -12,3 +12,7 @@ RUN_DIR=$(mktemp -d "$PWD/target/devnet.XXXXXXXX")
 export RUN_DIR
 printf 'Local evidence directory %s\n' "$RUN_DIR"
 cargo run --locked --manifest-path node/Cargo.toml
+cargo test --locked --manifest-path node/Cargo.toml receipts::fresh_native -- --ignored --exact | tee "$RUN_DIR/signers.log"
+grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/signers.log"
+cargo test --locked --test replay native_ledger::fresh -- --ignored --exact | tee "$RUN_DIR/verify.log"
+grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/verify.log"

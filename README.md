@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+**[Native orders](docs/NATIVE_ORDERS.md)** use fixed terms and leave witnesses to the wallets. All 25 mapped business cases match the upstream verdict. [The interoperability policy](docs/NATIVE.md) keeps the original deployment and wire tests separate.
+
 **Experimental research at the original compiler pin.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
@@ -22,7 +24,7 @@ Until such an arrangement is established, this repository remains an independent
 
 ## 0.40 Failure ABI trial
 
-The mapped Nervina DEX native Lock matched **29/29 verdicts and numeric exits** in the original paired corpus. All 17 rejections agreed, up from 2/17 on the historical translation. See the [separate source, signed node trials, costs and replay instructions](research/failure-abi/README.md). The default build and the results below retain the original compiler pin.
+The mapped original-layout Nervina DEX Lock matched **29/29 verdicts and numeric exits** in the original paired corpus. All 17 rejections agreed, up from 2/17 on the historical translation. See the [separate source, signed node trials, costs and replay instructions](research/failure-abi/README.md). The default build and the results below retain the original compiler pin.
 
 ## What runs today
 
@@ -36,7 +38,7 @@ The Lock checks owner cancellation, payment position and optional token settleme
 
 ## Reproduce
 
-On Linux x86-64, install Git, Bash, Rust via rustup, Clang and LLVM tools and standard build tools. The first run needs network access.
+On Linux x86-64, install Node.js 22.18 or later, Git, Bash, Rust via rustup, Clang and LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal

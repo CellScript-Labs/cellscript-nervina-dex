@@ -25,10 +25,29 @@ fn verify_signature(receipt: &Value, index: usize, source: &Value, output: usize
 
 #[test]
 fn replay_saved_witnesses_and_dependency_hashes() -> Result<()> {
+    check_receipts(serde_json::from_str(include_str!("../../docs/signed.json"))?, false)
+}
+
+#[test]
+fn native_signatures() -> Result<()> {
+    check_receipts(serde_json::from_str(include_str!("../../docs/native-signed.json"))?, true)
+}
+
+#[test]
+#[ignore = "requires a local deployment"]
+fn fresh_native() -> Result<()> {
+    let dir = std::env::var("RUN_DIR")?;
+    check_receipts(serde_json::from_slice(&fs::read(Path::new(&dir).join("native-signed.json"))?)?, true)
+}
+
+fn check_receipts(evidence: Value, current: bool) -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-    let evidence: Value = serde_json::from_str(include_str!("../../docs/signed.json"))?;
     ensure!(evidence["revision"] == include_str!("../ckb.rev").trim());
-    for (name, file, code) in [("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 5)] {
+    let mut profiles = vec![("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 5)];
+    if current {
+        profiles.push(("native", "target/artifacts/native.elf", 5));
+    }
+    for (name, file, code) in profiles {
         let run = &evidence[name];
         let elf = fs::read(root.join(file))?;
         ensure!(run["sha256"] == sha256_hex(&elf) && run["data_hash"] == ckb_hash_hex(&elf));
@@ -52,11 +71,30 @@ fn replay_saved_witnesses_and_dependency_hashes() -> Result<()> {
         for (i, step) in ["filled", "cancelled"].iter().enumerate() {
             ensure!(run["posted"]["tx"]["outputs"][i]["lock"]["code_hash"] == run["data_hash"]);
             ensure!(
-                run[*step]["tx"]["inputs"][0]["previous_output"] == out_point(committed_transaction_hash(&run["posted"])?, i as u64)
+                run[*step]["tx"]["inputs"][0]["previous_output"]
+                    == out_point(committed_transaction_hash(&run["posted"])?, i as u64)
             );
-            ensure!(run[*step]["tx"]["cell_deps"][0]["out_point"] == out_point(committed_transaction_hash(&run["deployment"])?, 0));
+            ensure!(
+                run[*step]["tx"]["cell_deps"][0]["out_point"] == out_point(committed_transaction_hash(&run["deployment"])?, 0)
+            );
         }
         let owner = &run["posted"]["tx"]["outputs"][2]["lock"];
+        ensure!(*owner == run["deployment"]["tx"]["outputs"][1]["lock"]);
+        let maker: packed::Script = serde_json::from_value::<ckb_jsonrpc_types::Script>(owner.clone())?.into();
+        let order_args = if name == "native" {
+            [maker.calc_script_hash().as_slice(), &[0], &(QUOTE as u128).to_le_bytes(), &[0; 32]].concat()
+        } else {
+            [maker.as_slice(), &[0], &(QUOTE as u128).to_be_bytes()].concat()
+        };
+        let order = json!({"code_hash":run["data_hash"],"hash_type":"data2","args":hex0x(&order_args)});
+        ensure!(
+            run["posted"]["tx"]["outputs"]
+                == json!([output(PRINCIPAL, &order), output(PRINCIPAL, &order), output(PRINCIPAL, owner)])
+        );
+        if current {
+            verify_signature(&json!({"tx":run["short_tx"]}), 1, &run["deployment"], 2)?;
+            ensure!(run["short_tx"]["outputs"][0] == output(PRINCIPAL + QUOTE - 1, owner));
+        }
         ensure!(run["filled"]["tx"]["outputs"][0] == output(PRINCIPAL + QUOTE, owner));
         ensure!(run["cancelled"]["tx"]["outputs"][0] == output(2 * PRINCIPAL, owner));
     }

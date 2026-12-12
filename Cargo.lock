@@ -320,6 +320,8 @@ dependencies = [
  "camino",
  "cellscript",
  "cellscript-artifact-checker",
+ "ckb-jsonrpc-types",
+ "ckb-system-scripts",
  "ckb-testtool",
  "ckb-vm",
  "hex",

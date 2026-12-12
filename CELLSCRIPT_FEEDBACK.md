@@ -1,5 +1,13 @@
 # CellScript feedback · Nervina DEX
 
+## Lock arguments and stack reservation · Medium · Cost regression
+
+Run `./scripts/check.sh` with `1f465296`. [The typed Lock](src/native.cell) has 81 fixed argument bytes and zero payload witness bytes. In [the mapped corpus](docs/NATIVE_ORDERS.md) observed stack reaches 8,624 bytes versus 5,008 for the compatible Lock. ELF grows from 6,464 to 6,640 bytes despite fewer source lines. Preserve exact decoding and all malformed-input rejections while measuring whether a Lock with only script arguments can use a smaller frame. The measured 3,616-byte increase includes the implementation change.
+
+## Script argument builder · Medium · Integration
+
+Run `node scripts/native.mjs` after `./scripts/check.sh`. The generated TypeScript builder on `1f465296` correctly omits the four `lock_args` from the entry witness. The study still needs explicit Script.args encoding in the posting application. A generated fixed-width Script codec could reuse the declared types, byte order and bounds. Keep it separate from witness encoding. Require the 81-byte vector and six malformed native cases in any replacement.
+
 ## Evidence boundary · High · Open
 
 Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). [Signed native settlement](docs/SIGNED_NODE.md) now passes. A real token validator, signed token settlement and both assurance modes remain open.

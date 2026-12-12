@@ -86,12 +86,11 @@ fn commit(net: &CkbDevnet, tx: &Value, label: &str) -> Result<Value> {
     bail!("{label} did not commit")
 }
 
-fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64) -> Result<Value> {
+fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64, native: bool) -> Result<Value> {
     let base = &genesis["transactions"][0];
     let always = always_success_dep(base["hash"].as_str().context("genesis cellbase")?);
     let secp = ckb_hash_hex(&decode_hex(base["outputs_data"][1].as_str().context("secp code")?)?);
-    let secp_dep =
-        json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
+    let secp_dep = json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
     let (owner_key, owner) = user(&json!(&secp))?;
     let (buyer_key, buyer) = user(&json!(&secp))?;
     ensure!(owner != buyer);
@@ -110,9 +109,12 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64) -> Resu
     let mut deploy = commit(net, &setup, "fund and deploy")?;
     let code_dep = json!({"out_point":out_point(committed_transaction_hash(&deploy)?,0),"dep_type":"code"});
     let args: ckb_jsonrpc_types::Script = serde_json::from_value(owner.clone())?;
-    let mut payload = packed::Script::from(args).as_slice().to_vec();
-    payload.push(0);
-    payload.extend((QUOTE as u128).to_be_bytes());
+    let maker = packed::Script::from(args);
+    let payload = if native {
+        [maker.calc_script_hash().as_slice(), &[0], &(QUOTE as u128).to_le_bytes(), &[0; 32]].concat()
+    } else {
+        [maker.as_slice(), &[0], &(QUOTE as u128).to_be_bytes()].concat()
+    };
     let order = json!({"code_hash":hash,"hash_type":"data2","args":hex0x(&payload)});
     let mut post = build(
         &[input(&deploy, 1)],
@@ -135,7 +137,8 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64) -> Resu
     let unsigned = net.dry_run_rejects(&fill, "missing buyer signature", Some("Inputs[1].Lock"), Some(&secp), Some(-2))?;
     sign(&mut fill, 1, &buyer_key)?;
     let filled = commit(net, &fill, "buyer pays exact price")?;
-    let mut cancel = build(&[input(&posted, 1), input(&posted, 2)], vec![output(PRINCIPAL * 2, &owner)], vec![code_dep, secp_dep])?;
+    let mut cancel =
+        build(&[input(&posted, 1), input(&posted, 2)], vec![output(PRINCIPAL * 2, &owner)], vec![code_dep, secp_dep])?;
     let no_owner = net.dry_run_rejects(&cancel, "missing owner signature", Some("Inputs[1].Lock"), Some(&secp), Some(-2))?;
     sign(&mut cancel, 1, &owner_key)?;
     let cancelled = commit(net, &cancel, "owner cancels")?;
@@ -143,7 +146,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64) -> Resu
     deploy["tx"]["outputs_data"][0] = Value::Null;
     Ok(
         json!({"elf":file,"sha256":sha256_hex(&code),"data_hash":hash,"deployment":deploy,"posted":posted,"filled":filled,"cancelled":cancelled,
-        "underpayment":underpayment,"unsigned_fill":unsigned,"unsigned_cancel":no_owner}),
+        "underpayment":underpayment,"unsigned_fill":unsigned,"unsigned_cancel":no_owner,"short_tx":short}),
     )
 }
 
@@ -158,11 +161,12 @@ fn main() -> Result<()> {
     let mut net = CkbDevnet::new(repo, binary.clone(), dir.clone())?;
     net.start()?;
     let genesis = net.get_block_by_number(0)?;
-    let reference = run(&mut net, &genesis, "target/dex-lock", 7)?;
-    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 5)?;
+    let reference = run(&mut net, &genesis, "target/dex-lock", 7, false)?;
+    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 5, false)?;
+    let native = run(&mut net, &genesis, "target/artifacts/native.elf", 5, true)?;
     let report = json!({"ckb":version.trim(),"revision":pin,"binary_sha256":sha256_hex(&fs::read(binary)?),
-        "genesis":genesis["header"]["hash"],"original":reference,"cellscript":translated});
-    fs::write(dir.join("signed.json"), serde_json::to_string_pretty(&report)?)?;
+        "genesis":genesis["header"]["hash"],"original":reference,"cellscript":translated,"native":native});
+    fs::write(dir.join("native-signed.json"), serde_json::to_string_pretty(&report)?)?;
     Ok(())
 }
 
