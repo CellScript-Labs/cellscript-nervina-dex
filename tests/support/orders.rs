@@ -162,12 +162,13 @@ fn original_and_translated_order_lock() {
         let a = run(&reference, spec);
         assert_eq!(a["exit"], spec.expected_rust_exit);
         let b = run(translated, spec);
+        assert_eq!(b["exit"], a["exit"]);
         assert_eq!(a["tx_bytes"], b["tx_bytes"]);
         rows.push(json!({"fixture":spec,"upstream":a,"cellscript":b}));
     }
     let output = serde_json::to_string_pretty(&rows).unwrap() + "\n";
     std::fs::write("target/orders.json", output).unwrap();
-    assert_eq!(serde_json::from_str::<Value>(&std::fs::read_to_string("docs/orders.json").unwrap()).unwrap(), json!(rows));
+    assert_eq!(serde_json::from_str::<Value>(&std::fs::read_to_string("docs/failure-abi/orders.json").unwrap()).unwrap(), json!(rows));
 }
 
 fn decimal<S: serde::Serializer>(value: &u128, serializer: S) -> Result<S::Ok, S::Error> {
@@ -197,7 +198,8 @@ fn rejection_order() {
         "src/order.cell",
         cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
         "unlock",
-    ).unwrap();
+    )
+    .unwrap();
     program.validate().unwrap();
     let translated = cellscript::strip_vm_abi_trailer(&program.artifact_bytes);
     let reference = std::fs::read("target/dex-lock").unwrap();
@@ -207,7 +209,12 @@ fn rejection_order() {
         let cellscript = run(translated, spec);
         assert_eq!(upstream["exit"], spec.expected_rust_exit, "{}", spec.name);
         assert_eq!(upstream["tx_bytes"], cellscript["tx_bytes"]);
+        assert_eq!(cellscript["exit"], spec.expected_rust_exit, "{}", spec.name);
         rows.push(json!({"fixture":spec,"upstream":upstream,"cellscript":cellscript}));
     }
     std::fs::write("target/rejection-order.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
+    assert_eq!(
+        serde_json::from_str::<Value>(&std::fs::read_to_string("docs/failure-abi/rejection-order.json").unwrap()).unwrap(),
+        json!(rows)
+    );
 }

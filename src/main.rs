@@ -15,6 +15,12 @@ fn main() {
             cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify")
         }
         .unwrap_or_else(|e| panic!("{src}: {e:?}"));
+        if name != "main" {
+            let abi = program.metadata.typed_semantics.failure_abi.as_ref().expect("selected artifact needs its Failure ABI");
+            assert_eq!(abi.schema, cellscript_artifact_checker::FAILURE_ABI_SCHEMA);
+            assert!(!abi.assignments.is_empty());
+            assert!(abi.assignments.iter().all(|assignment| assignment.exit != 0));
+        }
         program.write_to_path(&file).unwrap();
         let meta = program.default_metadata_path(&file);
         program.write_metadata_to_path(&meta).unwrap();
@@ -36,6 +42,7 @@ fn main() {
             program.metadata.runtime.proof_plan.len(),
             strict.issue_count
         );
+        assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
         for issue in strict.issues {
             println!("  {issue:?}");
         }
