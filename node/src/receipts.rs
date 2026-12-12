@@ -100,3 +100,5 @@ fn check_receipts(evidence: Value, current: bool) -> Result<()> {
     }
     Ok(())
 }
+
+mod mixed;

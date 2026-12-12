@@ -137,3 +137,6 @@ fn saved_native_orders() {
     let expected: Value = serde_json::from_str(include_str!("../../docs/native-ledger.json")).unwrap();
     assert_eq!(measured, expected);
 }
+
+#[path = "native_ledger/mixed.rs"]
+mod mixed;

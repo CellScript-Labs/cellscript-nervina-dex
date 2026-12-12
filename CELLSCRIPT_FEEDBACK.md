@@ -1,5 +1,13 @@
 # CellScript feedback · Nervina DEX
 
+## Failure order across independent Lock groups · Medium · Harness corrected
+
+Run `./scripts/check.sh` with compiler `1f465296` and inspect [both swapped-payment controls](docs/MIXED_ORDERS.md#rejections-and-failure-order). The first proposal failed at input 1 with native code 5 while an early harness assumed input 0 and Rust code 6. Two saved runs now reproduce both first failures. For the pinned node, compute the first invalid group using full Script hashes before checking the reported source, data hash and code. Keep this separate from preserving guard order inside a single compiled program. No compiler change is required for node ordering.
+
+## Generic identity fixture · Medium · Baseline refresh
+
+During the [frame study](research/entry-frame/), the `c4a998a86` backend gate failed at `generic_identities::source_wire_symbol_interface_and_machine_identities_match_characterization`. The explicit `export_type_identity_characterization` test on `1f465296` reproduced the older file byte for byte. The control and `a624ca121` exported the same current file with twelve updated SHA-256 values across four cases. Syntax, instantiations and type facts matched. All four cases passed the checker and VM. Compiler commit `f0fdc0abf` refreshes those digests. Keep current-edition observations synchronized with emitted ELF and interface changes.
+
 ## Script-only entry decoding · Medium · Candidate measured
 
 [The fixed-source study](research/entry-frame/) compares `c4a998a86` with its direct child `a624ca121`. The 81-byte native order needs no witness payload. Peak observed stack falls from 8,624 to 4,528 bytes, with 25 mapped verdicts and six native wire rejections unchanged. Existing compatible orders retain their original decoding path. Reproduce with `research/entry-frame/replay.sh /path/to/CellScript`. Retain the mixed decoder and its backing storage when an entry also has witness fields. The public compiler pin remains unchanged.

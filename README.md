@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+**[Original and native orders in one transaction](docs/MIXED_ORDERS.md)** · A buyer settles two independent makers. A maker can also sign an atomic cancellation and repost, then the new order can be filled. Two deployments exercise both first-failure orders.
+
 **[Native orders](docs/NATIVE_ORDERS.md)** use fixed terms and leave witnesses to the wallets. All 25 mapped business cases match the upstream verdict. [The interoperability policy](docs/NATIVE.md) keeps the original deployment and wire tests separate.
 
 **[Script argument cost study](research/entry-frame/)** · The same native source uses 4,096 fewer stack bytes on each mapped request. Both signed order operations save 274 group cycles.

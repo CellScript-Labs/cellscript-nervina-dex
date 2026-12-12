@@ -86,6 +86,17 @@ fn commit(net: &CkbDevnet, tx: &Value, label: &str) -> Result<Value> {
     bail!("{label} did not commit")
 }
 
+fn order_lock(owner: &Value, hash: &str, native: bool) -> Result<Value> {
+    let args: ckb_jsonrpc_types::Script = serde_json::from_value(owner.clone())?;
+    let maker = packed::Script::from(args);
+    let payload = if native {
+        [maker.calc_script_hash().as_slice(), &[0], &(QUOTE as u128).to_le_bytes(), &[0; 32]].concat()
+    } else {
+        [maker.as_slice(), &[0], &(QUOTE as u128).to_be_bytes()].concat()
+    };
+    Ok(json!({"code_hash":hash,"hash_type":"data2","args":hex0x(&payload)}))
+}
+
 fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64, native: bool) -> Result<Value> {
     let base = &genesis["transactions"][0];
     let always = always_success_dep(base["hash"].as_str().context("genesis cellbase")?);
@@ -108,14 +119,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64, native:
     setup["outputs_data"][0] = json!(hex0x(&code));
     let mut deploy = commit(net, &setup, "fund and deploy")?;
     let code_dep = json!({"out_point":out_point(committed_transaction_hash(&deploy)?,0),"dep_type":"code"});
-    let args: ckb_jsonrpc_types::Script = serde_json::from_value(owner.clone())?;
-    let maker = packed::Script::from(args);
-    let payload = if native {
-        [maker.calc_script_hash().as_slice(), &[0], &(QUOTE as u128).to_le_bytes(), &[0; 32]].concat()
-    } else {
-        [maker.as_slice(), &[0], &(QUOTE as u128).to_be_bytes()].concat()
-    };
-    let order = json!({"code_hash":hash,"hash_type":"data2","args":hex0x(&payload)});
+    let order = order_lock(&owner, &hash, native)?;
     let mut post = build(
         &[input(&deploy, 1)],
         vec![output(PRINCIPAL, &order), output(PRINCIPAL, &order), output(PRINCIPAL, &owner)],
@@ -167,8 +171,14 @@ fn main() -> Result<()> {
     let report = json!({"ckb":version.trim(),"revision":pin,"binary_sha256":sha256_hex(&fs::read(binary)?),
         "genesis":genesis["header"]["hash"],"original":reference,"cellscript":translated,"native":native});
     fs::write(dir.join("native-signed.json"), serde_json::to_string_pretty(&report)?)?;
+    let mut paired = mixed::run(&mut net, &genesis)?;
+    for name in ["ckb", "revision", "binary_sha256", "genesis"] {
+        paired[name] = report[name].clone();
+    }
+    fs::write(dir.join("mixed-signed.json"), serde_json::to_string_pretty(&paired)?)?;
     Ok(())
 }
 
+mod mixed;
 #[cfg(test)]
 mod receipts;
