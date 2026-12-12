@@ -19,8 +19,12 @@ The paired [fixtures](../tests/support/orders.rs) use the local Rust lockfile, c
 | Program | ELF bytes | Code cell CKB | Accept cycles, sum | Reject cycles, sum | Peak stack bytes | Peak touched bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rust | 12816 | 12877 | 416430 | 492470 | 1472 | 557056 |
-| CellScript | 6504 | 6565 | 462066 | 427766 | 5008 | 20480 |
+| CellScript | 6464 | 6525 | 437776 | 415502 | 5008 | 20480 |
 
-The translated Lock used more cycles on 8 cases including all three successful or underpaid token transfers. On the exact wide token payment the cost rose from 37,898 to 53,150 cycles. The Lock has 88 nonblank, non-comment lines, 23 ProofPlan records and zero strict findings. See the [measurement definitions](EQUIVALENCE.md) for the code Cell, stack and guest page assumptions. These are finite observations. Exit numbers, ELF hashes, stack use and the programs' dependency identities differ.
+The translated Lock used more cycles on 8 cases including all three successful or underpaid token transfers. On the exact wide token payment the cost rose from 37,898 to 41,046 cycles. The Lock has 86 nonblank, non-comment lines, 23 ProofPlan records and zero strict findings. See the [measurement definitions](EQUIVALENCE.md) for the code Cell, stack and guest page assumptions. These are finite observations. Exit numbers, ELF hashes, stack use and the programs' dependency identities differ.
 
 The fixtures isolate the Lock. They deliberately use always-success owner and token scripts, and can omit real funding, signatures or balanced capacities. Their results do not establish token conservation, independent authorization, network acceptance, safe migration or production equivalence. The [handover checklist](HANDOVER.md) applies.
+
+## Amount decoding experiment
+
+The [previous run](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/5c2c51ced2c44756886beeb17addeb02e97fb14d/docs/orders.json) read sixteen individual bytes after checking the data length. The new version uses two little-endian u64 reads, widens both and reconstructs the same u128. All 29 fixture definitions and Rust observations were unchanged. The exact wide payment fell from 53,150 to 41,046 cycles, still above Rust. The translated ELF shrank by 40 bytes. Total accepted cycles fell from 462,066 to 437,776, still 5.1% above Rust. The peak observed stack and touched pages did not change. This is an implementation change on the same compiler.

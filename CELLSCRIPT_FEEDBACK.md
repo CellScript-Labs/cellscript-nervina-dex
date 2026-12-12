@@ -17,3 +17,7 @@ At compiler 1f465296 run `./scripts/check.sh` and compare `src/order.cell` with 
 A downstream Rust consumer enabling only `vm-runner` with default features disabled fails before compiling the protocol. An isolated empty consumer reproduced 246 compiler errors, including missing imports of base64, clap and colored. The expected outcome is either a working native library or one precise unsupported-feature diagnostic. This repository enables `cli` and `vm-runner` explicitly. CLI integration is a build dependency even when the consumer only needs compilation and VM execution.
 
 See the [unfiled issue candidate and minimal reproducer](https://github.com/CellScript-Labs/cellscript-ickb/blob/main/docs/ISSUE_NATIVE_FEATURES.md). Test the supported library feature combinations in isolation and gate CLI-only imports consistently. The same build configuration is used by all ten initial projects.
+
+## Wide amount costs · Medium · Measured
+
+With compiler 1f465296, compare the [amount decoding experiment](docs/ORDER_LOCK.md#amount-decoding-experiment) against its previous commit. In the exact wide payment test the byte loop used 53,150 cycles. The two u64 reads used 41,046. The original Rust program used 37,898. These are selected group costs, including decoding the other Lock arguments. The expectation is that a checked fixed-width value has an efficient idiomatic load. Document a bounds-checked u128 pattern and investigate coalescing provably contiguous reads when their errors and gas behavior permit it. No language change specific to trading is needed.

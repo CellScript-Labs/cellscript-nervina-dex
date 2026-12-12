@@ -43,11 +43,9 @@ private fn verify_payment(position: u64, length: u64, setup: u64) -> bool {
             if !(ckb::cell_lock_u8(order, PAYLOAD + length + 17 + i) == unit[i] as u64) { return false; }
         }
         if !(ckb::cell_data_size(payment) == 16) { return false; }
-        let mut amount: u128 = 0;
-        for i in 0..16 {
-            amount = amount * 256 + ckb::cell_data_u8(payment, 15 - i) as u128;
-        }
-        return amount >= quote;
+        let high = ckb::cell_data_u64_le(payment, 8) as u128;
+        let low = ckb::cell_data_u64_le(payment, 0) as u128;
+        return high * 18446744073709551616 + low >= quote;
     }
     let paid = ckb::cell_capacity(payment) as u128;
     if setup == 4 {
