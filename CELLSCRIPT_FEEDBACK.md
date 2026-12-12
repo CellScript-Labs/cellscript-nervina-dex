@@ -1,5 +1,13 @@
 # CellScript feedback · Nervina DEX
 
+## External program identity and execution · High · Test fixture corrected
+
+Running the upstream sample currency at `87ad26c7` on CKB 0.207.0 failed during issuance with `InvalidInstruction` at `0x13fa6`. [The asset study](docs/TOKEN_ORDERS.md#asset-programs) records the original and separately rebuilt hashes. Use `./scripts/reference.sh` and compare the default build with `target/sudt`. The latter disables atomic instructions. This upstream build constraint leaves the original exchange program unchanged. Keep executable identity and actual Type execution in the acceptance record, even when upstream host tests pass.
+
+## Fresh-key Type cost variation · Low · Open
+
+Run `./scripts/check.sh` and inspect [A](docs/token-ledger.json) and [B](docs/token-ledger-repeat.json). Under compiler `1f465296` both order groups repeat exactly, as does the SDK currency. The same Nervina currency ELF consumes 26,327 and 26,312 cycles on fills. Use per-group observations, preserve both receipts and isolate differing execution paths before attributing the delta. No compiler regression is established.
+
 ## A successor Lock has no active input · Medium · Integration boundary
 
 At `c4a998a86` run [the mixed bundle replay](research/mixed-bundle/). Both admission modes reproduce four spends exactly, including the empty order slots and 85-byte wallet witnesses. A cancellation that consumes only upstream and wallet inputs creates a native Lock on an output. Recipe correctly restricts executing Lock bindings to inputs. ProtocolBundle admission requires an artifact. Preserve an external construction path and distinguish a future deployment review from checked execution in the current transaction. Never add an artificial executing group to obtain an admission label.
@@ -30,7 +38,7 @@ Run `node scripts/native.mjs` after `./scripts/check.sh`. The generated TypeScri
 
 ## Evidence boundary · High · Open
 
-Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). [Signed native settlement](docs/SIGNED_NODE.md) now passes. A real token validator, signed token settlement and both assurance modes remain open.
+Run `./scripts/check.sh` and examine the [29 paired cases](docs/orders.json) and [10 earlier predicate cases](docs/measurements.json). [Signed native settlement](docs/SIGNED_NODE.md) now passes. The [signed token experiment](docs/TOKEN_ORDERS.md) now runs two external validators. [Both admission modes](research/mixed-bundle/) reproduce the recorded native order spends. These tests cover fixed deployments and selected requests. General asset and marketplace guarantees remain open.
 
 Track these as integration gaps. No compiler defect is inferred from an unfinished protocol. Resolve them with generic role and witness bindings and compare against actual reference executions. Record each compiler change separately from the protocol revision.
 

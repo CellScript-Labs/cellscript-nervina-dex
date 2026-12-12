@@ -41,6 +41,6 @@ The [three-profile run](native-signed.json) deploys each Lock on an isolated CKB
 | CellScript, original layout | 709 | 48,883 | 30,216 | 1,779,328 | 1,766,301 |
 | CellScript, native terms | 691 | 12,002 | 9,370 | 1,716,812 | 1,729,292 |
 
-[Group measurements](native-ledger.json) include wallet costs. The application spends have zero fee. Both fills and cancellations use an empty witness at 0 and a standard wallet signature at 1. Every profile rejects a re-signed one-shannon shortfall and the two missing wallet signatures. These nine application commits and nine rejections cover CKB settlement. Token payment cases remain synthetic.
+[Group measurements](native-ledger.json) include wallet costs. The application spends have zero fee. Both fills and cancellations use an empty witness at 0 and a standard wallet signature at 1. Every profile rejects a re-signed one-shannon shortfall and the two missing wallet signatures. These nine application commits and nine rejections cover CKB settlement. The [separate asset study](TOKEN_ORDERS.md) supplies signed token settlement.
 
 Run `./scripts/check.sh` with the [project prerequisites](../README.md#reproduce). For fresh keypairs, follow the [node setup](SIGNED_NODE.md#reproduce) and run `./scripts/node.sh`. The new deployment writes `native-signed.json` and `native-ledger.json` in the printed directory and checks both. The original [two-profile record](signed.json) remains independently checked.

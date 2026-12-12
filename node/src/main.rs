@@ -176,9 +176,18 @@ fn main() -> Result<()> {
         paired[name] = report[name].clone();
     }
     fs::write(dir.join("mixed-signed.json"), serde_json::to_string_pretty(&paired)?)?;
+    let mut tokens = json!({
+        "nervina":tokens::run(&mut net,&genesis,"target/sudt",13)?,
+        "standard":tokens::run(&mut net,&genesis,".deps/ckb-sdk-rust/src/test-data/simple_udt",-52)?
+    });
+    for name in ["ckb", "revision", "binary_sha256", "genesis"] {
+        tokens[name] = report[name].clone();
+    }
+    fs::write(dir.join("tokens.json"), serde_json::to_string_pretty(&tokens)?)?;
     Ok(())
 }
 
 mod mixed;
 #[cfg(test)]
 mod receipts;
+mod tokens;

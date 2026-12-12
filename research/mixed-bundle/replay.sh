@@ -10,4 +10,4 @@ cargo build --locked --manifest-path "$lab/Cargo.toml" --example cellc
 cargo run --locked --manifest-path "$lab/Cargo.toml"
 cmp "$lab/evidence.json" target/mixed-review/evidence.json
 node "$lab/check.mjs"
-echo "Both admissions reproduced four signed spends and rejected wrong wallet ports and altered slots."
+echo "Both admissions reproduced six signed spends and rejected wrong wallet ports and altered slots."

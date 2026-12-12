@@ -36,3 +36,25 @@ for (const [mode, sdk] of [['developer', developer], ['architect', architect]]) 
     }
   }
 }
+
+assert.equal(evidence.length, 6)
+const assets = json('docs/tokens.json')
+for (const currency of ['nervina', 'standard']) {
+  const receipt = assets[currency].filled
+  for (const mode of ['developer', 'architect']) {
+    const doc = json(`target/mixed-review/${currency}-filled-${mode}.json`)
+    const {inputs, outputs, witnesses} = doc.transaction
+    assert.deepEqual(witnesses.map(w => w.raw.bytes), receipt.tx.witnesses)
+    assert.deepEqual(outputs.map(o => o.data), receipt.tx.outputs_data)
+    for (const cell of outputs) assert.deepEqual(cell.type, inputs[2].type)
+    const args = Buffer.from(inputs[1].lock.args.slice(2), 'hex')
+    assert.equal(args[32], 2)
+    assert.equal(args.readBigUInt64LE(33) + (args.readBigUInt64LE(41) << 64n), (1n << 72n) + 19n)
+    const row = evidence.find(r => r.step === `${currency}-filled`)
+    assert.equal(row.native_input, 1)
+    assert.equal(row.bytes, 1087)
+    assert.deepEqual(row.witness_bytes, [0,0,85])
+    assert.equal(row.changed_slots_rejected_per_mode, 3)
+    assert.equal(row.transaction, receipt.tx_hash)
+  }
+}

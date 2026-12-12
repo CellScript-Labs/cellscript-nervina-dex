@@ -14,3 +14,11 @@ cp "target/$target/release/"{dex-lock,sudt} build/release/
 sha256sum build/release/{dex-lock,sudt}
 CAPSULE_TEST_ENV=release cargo +1.97.1 test --locked -p tests
 cp build/release/dex-lock "$root/target/dex-lock"
+
+# Keep the default upstream DEX and its original fixtures. Build its sample
+# currency from the same source without atomic instructions for signed issuance.
+CARGO_TARGET_DIR="$root/target/sudt-imc" RUSTFLAGS="-C target-feature=-a" \
+  CFLAGS_riscv64imac_unknown_none_elf="${CFLAGS_riscv64imac_unknown_none_elf/rv64imac/rv64imc}" \
+  cargo +nightly-2023-12-04 build --locked --release --target "$target" -p sudt
+cp "$root/target/sudt-imc/$target/release/sudt" "$root/target/sudt"
+sha256sum "$root/target/sudt"

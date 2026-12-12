@@ -118,6 +118,13 @@ fn main() {
             records.push(review(work, &r, &network, &descriptors, series, stage, &hash(elf)));
         }
     }
+    let tokens: Value = serde_json::from_slice(&fs::read("docs/tokens.json").unwrap()).unwrap();
+    assert_eq!(tokens["genesis"], saved["genesis"]);
+    for series in ["nervina", "standard"] {
+        let r = &tokens[series];
+        assert_eq!(r["sha256"][1], saved["sha256"][1]);
+        records.push(review(work, r, &network, &descriptors, series, "filled", &hash(elf)));
+    }
     write(&work.join("evidence.json"), &json!(records));
 }
 
@@ -136,6 +143,12 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], series: 
     let tx = &receipt["tx"];
     let original: packed::Transaction = serde_json::from_value::<ckb_jsonrpc_types::Transaction>(tx.clone()).unwrap().into();
     let (parents, ins, outs, head) = match stage {
+        "filled" if saved.get("issued").is_some() => (
+            vec![("posted", 0), ("posted", 1), ("issued", 0)],
+            vec!["legacy", "native", "wallet"],
+            vec!["alice", "bob", "change"],
+            1,
+        ),
         "filled" => (
             vec![("legacy", 0), ("posted", 0), ("deployment", 4)],
             vec!["legacy", "native", "wallet"],
@@ -164,6 +177,20 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], series: 
         .iter()
         .map(|d| json!({"out_point":point(&d["out_point"]),"dep_type":d["dep_type"]}))
         .collect();
+    if saved.get("issued").is_some() {
+        let currency = &inputs[2]["type"];
+        let expected: packed::Script = serde_json::from_value::<ckb_jsonrpc_types::Script>(currency.clone()).unwrap().into();
+        let unit = expected.calc_script_hash();
+        let price = (1u128 << 72) + 19;
+        let terms = decode(&inputs[head]["lock"]["args"]);
+        assert_eq!(terms[32], 2);
+        assert_eq!(&terms[33..49], &price.to_le_bytes());
+        assert_eq!(&terms[49..], unit.as_slice());
+        let balance = |cell: &Value| u128::from_le_bytes(decode(&cell["data"]).try_into().unwrap());
+        assert!(outputs.iter().all(|o| &o["type"] == currency));
+        assert_eq!(outputs.iter().map(balance).collect::<Vec<_>>(), [price, price, 12345]);
+        assert_eq!(balance(&inputs[2]), 2 * price + 12345);
+    }
     let script = inputs[head]["lock"].clone();
     assert_eq!(script["code_hash"], native_hash);
     assert_eq!(script["hash_type"], "data2");

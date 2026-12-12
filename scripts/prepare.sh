@@ -18,6 +18,8 @@ checkout() {
 mkdir -p .deps
 checkout .deps/cellscript https://github.com/CellScript-Labs/CellScript.git "$(cat compiler.rev)"
 checkout .deps/nervina-dex https://github.com/nervina-labs/ckb-dex-contract.git "$(cat upstream.rev)"
+checkout .deps/ckb-sdk-rust https://github.com/nervosnetwork/ckb-sdk-rust.git "$(cat research/mixed-bundle/sdk.rev)"
+echo 'b1a962cb43d88e777d9df0aa4e67270ee758d9abdd18b1c56b106a5eed149af9  .deps/ckb-sdk-rust/src/test-data/simple_udt' | sha256sum -c -
 if [[ ${1:-} == --node ]]; then
   checkout .deps/ckb https://github.com/nervosnetwork/ckb.git "$(cat node/ckb.rev)"
 fi

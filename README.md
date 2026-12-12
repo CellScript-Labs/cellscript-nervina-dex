@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+**[Existing token settlement](docs/TOKEN_ORDERS.md)** · Two real external sUDT programs, a shared buyer, two independent makers, one atomic fill and a signed spend of the proceeds.
+
 **[Original and native orders in one transaction](docs/MIXED_ORDERS.md)** · A buyer settles two independent makers. A maker can also sign an atomic cancellation and repost, then the new order can be filled. Two deployments exercise both first-failure orders.
 
 **[Native orders](docs/NATIVE_ORDERS.md)** use fixed terms and leave witnesses to the wallets. All 25 mapped business cases match the upstream verdict. [The interoperability policy](docs/NATIVE.md) keeps the original deployment and wire tests separate.

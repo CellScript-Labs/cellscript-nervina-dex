@@ -21,3 +21,8 @@ cargo test --locked --manifest-path node/Cargo.toml receipts::mixed::fresh -- --
 grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/mixed-signers.log"
 cargo test --locked --test replay native_ledger::mixed::fresh -- --ignored --exact | tee "$RUN_DIR/mixed-verify.log"
 grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/mixed-verify.log"
+
+cargo test --locked --manifest-path node/Cargo.toml receipts::tokens::fresh -- --ignored --exact | tee "$RUN_DIR/token-signers.log"
+grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/token-signers.log"
+cargo test --locked --test replay native_ledger::tokens::fresh -- --ignored --exact | tee "$RUN_DIR/token-verify.log"
+grep -Fq 'test result: ok. 1 passed; 0 failed;' "$RUN_DIR/token-verify.log"
