@@ -1,5 +1,13 @@
 # CellScript feedback · Nervina DEX
 
+## Script-only entry decoding · Medium · Candidate measured
+
+[The fixed-source study](research/entry-frame/) compares `c4a998a86` with its direct child `a624ca121`. The 81-byte native order needs no witness payload. Peak observed stack falls from 8,624 to 4,528 bytes, with 25 mapped verdicts and six native wire rejections unchanged. Existing compatible orders retain their original decoding path. Reproduce with `research/entry-frame/replay.sh /path/to/CellScript`. Retain the mixed decoder and its backing storage when an entry also has witness fields. The public compiler pin remains unchanged.
+
+## CLI dependency warning · Low · Open
+
+With the node dependency graph, `cargo build --locked --manifest-path node/Cargo.toml` reports deprecated `GenericArray::as_slice` in the CLI digest comparison at `src/cli/commands.rs` on `1f465296` and `c4a998a86`. The build succeeds. Prefer a direct slice of the digest and keep the existing executable suffix check.
+
 ## Lock arguments and stack reservation · Medium · Cost regression
 
 Run `./scripts/check.sh` with `1f465296`. [The typed Lock](src/native.cell) has 81 fixed argument bytes and zero payload witness bytes. In [the mapped corpus](docs/NATIVE_ORDERS.md) observed stack reaches 8,624 bytes versus 5,008 for the compatible Lock. ELF grows from 6,464 to 6,640 bytes despite fewer source lines. Preserve exact decoding and all malformed-input rejections while measuring whether a Lock with only script arguments can use a smaller frame. The measured 3,616-byte increase includes the implementation change.

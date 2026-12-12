@@ -2,6 +2,8 @@
 
 **[Native orders](docs/NATIVE_ORDERS.md)** use fixed terms and leave witnesses to the wallets. All 25 mapped business cases match the upstream verdict. [The interoperability policy](docs/NATIVE.md) keeps the original deployment and wire tests separate.
 
+**[Script argument cost study](research/entry-frame/)** · The same native source uses 4,096 fewer stack bytes on each mapped request. Both signed order operations save 274 group cycles.
+
 **Experimental research at the original compiler pin.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
