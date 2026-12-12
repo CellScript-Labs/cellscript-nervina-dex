@@ -1,0 +1,318 @@
+{
+  "schema": "grand-translation-failure-abi-pilot-v1",
+  "baseline": "8d6a9491635809296aca925b94d1bce6036a50de",
+  "upstream": "87ad26c74958bbc95d458df9133cdc32bfcd386d",
+  "historical_compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "control_compiler": "72c1bc7fa3f55c1218201bde1395682c7289fad6",
+  "compiler": "9cd120e5875083fdd4e9daf3d6c2de7211df37bd",
+  "equivalence_proven": false,
+  "entries": {
+    "order": {
+      "source": "src/order.cell",
+      "control_source": {
+        "sha256": "ff4f565c5ec4293584c196f825d13aded62d54e4f8143e7c86606f5db858bbad",
+        "physical_lines": 93,
+        "source_bytes": 3216
+      },
+      "mapped_source": {
+        "sha256": "ae691b1dc01cfbce3cadaad201b87d764fc8b8817cb9386663aa85bd4ab30198",
+        "physical_lines": 110,
+        "source_bytes": 4274
+      },
+      "control_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "mapped_effects": {
+        "context_reads": [
+          {
+            "source": {
+              "kind": "current-script"
+            },
+            "access": "script"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "group-input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "input"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "capacity"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cardinality"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "cell-data"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "lock-script"
+          },
+          {
+            "source": {
+              "kind": "output"
+            },
+            "access": "type-script"
+          }
+        ],
+        "lifecycle_ops": [],
+        "process_ops": []
+      },
+      "control_proof_records": 35,
+      "mapped_proof_records": 57,
+      "mapped_failure_proofs": 20,
+      "failure_abi": {
+        "schema": "cellscript-failure-abi-v1",
+        "assignments": [
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "DexFTTotalValueNotMatch",
+            "exit": 7
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "DexNFTTotalValueNotMatch",
+            "exit": 8
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "DexOwnerLockNotMatch",
+            "exit": 6
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "DexSetupInvalid",
+            "exit": 9
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "Encoding",
+            "exit": 4
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "IndexOutOfBound",
+            "exit": 1
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "LockArgsInvalid",
+            "exit": 5
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "TotalValueNotMatch",
+            "exit": 12
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "TotalValueOverflow",
+            "exit": 10
+          },
+          {
+            "module": "nervina::order",
+            "declaration": "OrderError",
+            "variant": "UnitTypeNotMatch",
+            "exit": 11
+          }
+        ]
+      },
+      "checker_accepted": true,
+      "strict_issues": 0
+    }
+  },
+  "samples": [
+    {
+      "name": "orders",
+      "entry": "order",
+      "additional": false,
+      "pairs": 29,
+      "accepted": 12,
+      "rejected": 17,
+      "before_exit_differences": 15,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "ea3d68c1e1e2bff87fa6c0619f04f25724032a271941083167d65c215b2217e1",
+      "candidate_replay_sha256": "ac7443a7ac47e0521c55ebe88b582d7d6be73b0ca4ef8d910be3232a3e7bf059",
+      "upstream": {
+        "elf_bytes": 12816,
+        "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+        "code_cell_shannons": 1287700000000,
+        "accepted_cycles": 416430,
+        "rejected_cycles": 492470,
+        "peak_stack_bytes": 1472,
+        "max_touched_bytes": 557056
+      },
+      "historical": {
+        "elf_bytes": 6464,
+        "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+        "code_cell_shannons": 652500000000,
+        "accepted_cycles": 437776,
+        "rejected_cycles": 415502,
+        "peak_stack_bytes": 5008,
+        "max_touched_bytes": 20480
+      },
+      "control": {
+        "elf_bytes": 6480,
+        "elf_sha256": "8a186318c08b4ba55b879e60af31d7bf14d902fa362089ef208cd09b94728e15",
+        "code_cell_shannons": 654100000000,
+        "accepted_cycles": 438057,
+        "rejected_cycles": 415753,
+        "peak_stack_bytes": 4992,
+        "max_touched_bytes": 20480
+      },
+      "mapped": {
+        "elf_bytes": 6584,
+        "elf_sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+        "code_cell_shannons": 664500000000,
+        "accepted_cycles": 446975,
+        "rejected_cycles": 425511,
+        "peak_stack_bytes": 5008,
+        "max_touched_bytes": 20480
+      }
+    },
+    {
+      "name": "rejection-order",
+      "entry": "order",
+      "additional": true,
+      "pairs": 11,
+      "accepted": 3,
+      "rejected": 8,
+      "before_exit_differences": 8,
+      "after_exit_differences": 0,
+      "unannotated_replay_sha256": "721684658b814dd7aa958877418b5f458b4dff1ec59cfcda40cb2b183e2b6961",
+      "candidate_replay_sha256": "f2337cb82d79ec34c6839cc0d3d2591a3f0a791506e56406986d07236158c539",
+      "upstream": {
+        "elf_bytes": 12816,
+        "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+        "code_cell_shannons": 1287700000000,
+        "accepted_cycles": 97313,
+        "rejected_cycles": 225575,
+        "peak_stack_bytes": 1472,
+        "max_touched_bytes": 557056
+      },
+      "historical": {
+        "elf_bytes": 6464,
+        "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+        "code_cell_shannons": 652500000000,
+        "accepted_cycles": 104783,
+        "rejected_cycles": 190629,
+        "peak_stack_bytes": 5008,
+        "max_touched_bytes": 20480
+      },
+      "control": {
+        "elf_bytes": 6480,
+        "elf_sha256": "8a186318c08b4ba55b879e60af31d7bf14d902fa362089ef208cd09b94728e15",
+        "code_cell_shannons": 654100000000,
+        "accepted_cycles": 104835,
+        "rejected_cycles": 190756,
+        "peak_stack_bytes": 4992,
+        "max_touched_bytes": 20480
+      },
+      "mapped": {
+        "elf_bytes": 6584,
+        "elf_sha256": "24c037e36e4f95ac9afca5bd4124e09fc40a80181aefcb73aff4a44e1cc083b5",
+        "code_cell_shannons": 664500000000,
+        "accepted_cycles": 106483,
+        "rejected_cycles": 194975,
+        "peak_stack_bytes": 5008,
+        "max_touched_bytes": 20480
+      }
+    }
+  ]
+}

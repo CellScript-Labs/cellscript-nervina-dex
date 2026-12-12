@@ -1,0 +1,84 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index b1c5301..2c69e0a 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -302,0 +303 @@ dependencies = [
++ "base64 0.22.1",
+diff --git a/src/main.rs b/src/main.rs
+index a12fb6a..47eb4d7 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -17,0 +18,17 @@ fn main() {
++        if name != "main" {
++            let abi = program.metadata.typed_semantics.failure_abi.as_ref().expect("selected artifact needs its Failure ABI");
++            assert_eq!(abi.schema, cellscript_artifact_checker::FAILURE_ABI_SCHEMA);
++            assert!(!abi.assignments.is_empty());
++            assert!(abi.assignments.iter().all(|assignment| assignment.exit != 0));
++            if !name.ends_with("-diagnostic") {
++                let report: serde_json::Value = serde_json::from_slice(&fs::read("docs/failure-abi/report.json").unwrap()).unwrap();
++                let expected = &report["entries"][name];
++                let meta = serde_json::to_value(&program.metadata).unwrap();
++                let proofs = meta["runtime"]["proof_plan"].as_array().unwrap();
++                assert_eq!(meta["typed_semantics"]["failure_abi"], expected["failure_abi"]);
++                assert_eq!(meta["locks"][0]["effects"], expected["mapped_effects"]);
++                assert_eq!(proofs.len(), expected["mapped_proof_records"].as_u64().unwrap() as usize);
++                let failures = proofs.iter().filter(|p| p["category"] == "failure-abi").count();
++                assert_eq!(failures, expected["mapped_failure_proofs"].as_u64().unwrap() as usize);
++            }
++        }
+@@ -38,0 +56 @@ fn main() {
++        assert_eq!(strict.issue_count, 0, "{:?}", strict.issues);
+diff --git a/tests/support/orders.rs b/tests/support/orders.rs
+index 9b3d401..88fbc92 100644
+--- a/tests/support/orders.rs
++++ b/tests/support/orders.rs
+@@ -164,0 +165 @@ fn original_and_translated_order_lock() {
++        assert_eq!(b["exit"], a["exit"]);
+@@ -170 +171 @@ fn original_and_translated_order_lock() {
+-    assert_eq!(serde_json::from_str::<Value>(&std::fs::read_to_string("docs/orders.json").unwrap()).unwrap(), json!(rows));
++    assert_eq!(serde_json::from_str::<Value>(&std::fs::read_to_string("docs/failure-abi/orders.json").unwrap()).unwrap(), json!(rows));
+@@ -175,0 +177,44 @@ fn decimal<S: serde::Serializer>(value: &u128, serializer: S) -> Result<S::Ok, S
++
++/// Multiple defects are intentional. Remove the earliest failure to expose
++/// the next one. These controls have their own denominator.
++#[test]
++fn rejection_order() {
++    use Variation::*;
++    let overflow = |name, change, setup, code| Order { quote: u128::MAX, setup, ..order(name, code, change) };
++    let cases = [
++        overflow("malformed owner before setup", InvalidOwner, 8, 4),
++        overflow("setup before recipient", WrongReceiver, 8, 9),
++        overflow("recipient before total", WrongReceiver, 0, 6),
++        overflow("total before minimum", Normal, 0, 10),
++        Order { quote: PRICE + 1, ..order("minimum after valid total", 7, Normal) },
++        order("payment complete", 0, Normal),
++        Order { setup: 2, tokens: PRICE - 1, ..order("unit before token amount", 11, WrongUnit) },
++        Order { setup: 2, tokens: PRICE - 1, ..order("amount after correct unit", 12, Normal) },
++        Order { setup: 2, ..order("token payment complete", 0, Normal) },
++        overflow("setup before owner cancellation", OwnerAfter, 1, 9),
++        overflow("owner cancellation before total", OwnerAfter, 0, 0),
++    ];
++    let program = cellscript::compile_file_with_entry_lock(
++        "src/order.cell",
++        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
++        "unlock",
++    )
++    .unwrap();
++    program.validate().unwrap();
++    let translated = cellscript::strip_vm_abi_trailer(&program.artifact_bytes);
++    let reference = std::fs::read("target/dex-lock").unwrap();
++    let mut rows = vec![];
++    for spec in cases {
++        let upstream = run(&reference, spec);
++        let cellscript = run(translated, spec);
++        assert_eq!(upstream["exit"], spec.expected_rust_exit, "{}", spec.name);
++        assert_eq!(upstream["tx_bytes"], cellscript["tx_bytes"]);
++        assert_eq!(cellscript["exit"], spec.expected_rust_exit, "{}", spec.name);
++        rows.push(json!({"fixture":spec,"upstream":upstream,"cellscript":cellscript}));
++    }
++    std::fs::write("target/rejection-order.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
++    assert_eq!(
++        serde_json::from_str::<Value>(&std::fs::read_to_string("docs/failure-abi/rejection-order.json").unwrap()).unwrap(),
++        json!(rows)
++    );
++}

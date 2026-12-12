@@ -1,0 +1,376 @@
+[
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 6461,
+      "script_hash": "dde643d144cc41af258d86b8fe01eea559c8faaa7a60d64fa6b94973c394186e",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "InvalidOwner",
+      "expected_rust_exit": 4,
+      "name": "malformed owner before setup",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 8,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 4,
+      "group_cycles": 14823,
+      "script_hash": "cedd95abe1f21df912faf007a3e81f50866cef2374275ca331c0c2153a818b31",
+      "stack_bytes": 1376,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 8195,
+      "script_hash": "57991f8263c1dd13c4077444bf12af783f1bc1ff0eaadaa8fb55305e70a674b4",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "WrongReceiver",
+      "expected_rust_exit": 9,
+      "name": "setup before recipient",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 8,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 9,
+      "group_cycles": 16449,
+      "script_hash": "c9016f25dcae26245bb6b3c2fdbbf3db4f397e0cc5fa121f5ff3786e0b7c1715",
+      "stack_bytes": 1376,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 24996,
+      "script_hash": "0a3c9902daa878b6ccfc4e603536503733a283af60ee8314b03aea5dbd2728c5",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "WrongReceiver",
+      "expected_rust_exit": 6,
+      "name": "recipient before total",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 0,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 6,
+      "group_cycles": 33685,
+      "script_hash": "e63cf84d90a2377c25fb324f5ac0e29e617afb56f3a7f2f9582a47e74f742817",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 33537,
+      "script_hash": "0a3c9902daa878b6ccfc4e603536503733a283af60ee8314b03aea5dbd2728c5",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "Normal",
+      "expected_rust_exit": 10,
+      "name": "total before minimum",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 0,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 10,
+      "group_cycles": 35125,
+      "script_hash": "e63cf84d90a2377c25fb324f5ac0e29e617afb56f3a7f2f9582a47e74f742817",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 33516,
+      "script_hash": "99a93abd24157e36bcb3c0ee7ce6187ae89ebe549b7b093dafd455d4056730b1",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "Normal",
+      "expected_rust_exit": 7,
+      "name": "minimum after valid total",
+      "owner_args_len": 20,
+      "quote": "66052",
+      "setup": 0,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 7,
+      "group_cycles": 35132,
+      "script_hash": "30909834f5382e11eeecce1e41d5f5b3b5f0acd9fc71955915d69fd93f21db5c",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 0,
+      "group_cycles": 33539,
+      "script_hash": "2f567004879b93ab2730d33d9e4b0788bb462ab56fca36b798eb3e79f49e6f39",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 258
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "Normal",
+      "expected_rust_exit": 0,
+      "name": "payment complete",
+      "owner_args_len": 20,
+      "quote": "66051",
+      "setup": 0,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 0,
+      "group_cycles": 35136,
+      "script_hash": "015ef807e74f395e6ec0d25c4687114a1b43cfcbc70ae4d3427fb1b27768c875",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 258
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 34724,
+      "script_hash": "91eaa53fbc5ab324c7e78649c476ec54602c2181a3345b0921d6914ad76bf702",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 374
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "WrongUnit",
+      "expected_rust_exit": 11,
+      "name": "unit before token amount",
+      "owner_args_len": 20,
+      "quote": "66051",
+      "setup": 2,
+      "tokens": "66050"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 11,
+      "group_cycles": 36011,
+      "script_hash": "e1028a4ab023e8b4a139596879ba92ed4ab440c7994c2504bc77b3147a34be9e",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 374
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 41005,
+      "script_hash": "91eaa53fbc5ab324c7e78649c476ec54602c2181a3345b0921d6914ad76bf702",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 368
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "Normal",
+      "expected_rust_exit": 12,
+      "name": "amount after correct unit",
+      "owner_args_len": 20,
+      "quote": "66051",
+      "setup": 2,
+      "tokens": "66050"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 12,
+      "group_cycles": 37897,
+      "script_hash": "e1028a4ab023e8b4a139596879ba92ed4ab440c7994c2504bc77b3147a34be9e",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 368
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 0,
+      "group_cycles": 41028,
+      "script_hash": "91eaa53fbc5ab324c7e78649c476ec54602c2181a3345b0921d6914ad76bf702",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 368
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "Normal",
+      "expected_rust_exit": 0,
+      "name": "token payment complete",
+      "owner_args_len": 20,
+      "quote": "66051",
+      "setup": 2,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 0,
+      "group_cycles": 37898,
+      "script_hash": "e1028a4ab023e8b4a139596879ba92ed4ab440c7994c2504bc77b3147a34be9e",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 368
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 5,
+      "group_cycles": 8195,
+      "script_hash": "cbe6110fd1de5b0525291f59735df89e8e52435e5bc5989f309de9198b99e068",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 339
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "OwnerAfter",
+      "expected_rust_exit": 9,
+      "name": "setup before owner cancellation",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 1,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 9,
+      "group_cycles": 16453,
+      "script_hash": "55b7584eaf20a0acc1f8330d82e7ba2363ee3116ca40a55c0496967a7edfae25",
+      "stack_bytes": 1376,
+      "touched_bytes": 557056,
+      "tx_bytes": 339
+    }
+  },
+  {
+    "cellscript": {
+      "code_cell_shannons": 652500000000,
+      "elf_bytes": 6464,
+      "elf_sha256": "4502c42355dc336c52d6a553e49863d0692174862828e981c885ee4cb2c02301",
+      "exit": 0,
+      "group_cycles": 30216,
+      "script_hash": "0a3c9902daa878b6ccfc4e603536503733a283af60ee8314b03aea5dbd2728c5",
+      "stack_bytes": 5008,
+      "touched_bytes": 20480,
+      "tx_bytes": 339
+    },
+    "fixture": {
+      "capacity": 50000066051,
+      "change": "OwnerAfter",
+      "expected_rust_exit": 0,
+      "name": "owner cancellation before total",
+      "owner_args_len": 20,
+      "quote": "340282366920938463463374607431768211455",
+      "setup": 0,
+      "tokens": "66051"
+    },
+    "upstream": {
+      "code_cell_shannons": 1287700000000,
+      "elf_bytes": 12816,
+      "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+      "exit": 0,
+      "group_cycles": 24279,
+      "script_hash": "e63cf84d90a2377c25fb324f5ac0e29e617afb56f3a7f2f9582a47e74f742817",
+      "stack_bytes": 1472,
+      "touched_bytes": 557056,
+      "tx_bytes": 339
+    }
+  }
+]

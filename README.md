@@ -1,6 +1,6 @@
 # Nervina DEX in CellScript
 
-**Experimental research.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
+**Experimental research at the original compiler pin.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -19,6 +19,10 @@ We warmly invite the original authors and maintainers to claim this implementati
 We would also be happy to continue supporting the implementation through improvements to CellScript, its compiler and associated developer tools.
 
 Until such an arrangement is established, this repository remains an independent research implementation. It does not imply endorsement by or affiliation with the original protocol team.
+
+## 0.40 Failure ABI trial
+
+The mapped Nervina DEX native Lock matched **29/29 verdicts and numeric exits** in the original paired corpus. All 17 rejections agreed, up from 2/17 on the historical translation. See the [separate source, signed node trials, costs and replay instructions](research/failure-abi/README.md). The default build and the results below retain the original compiler pin.
 
 ## What runs today
 

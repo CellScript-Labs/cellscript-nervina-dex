@@ -1,0 +1,14 @@
+diff --git a/node/src/main.rs b/node/src/main.rs
+index 5bf9f5c..afb76dd 100644
+--- a/node/src/main.rs
++++ b/node/src/main.rs
+@@ -162 +162 @@ fn main() -> Result<()> {
+-    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 5)?;
++    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 7)?;
+diff --git a/node/src/receipts.rs b/node/src/receipts.rs
+index 9fc8643..557e2d3 100644
+--- a/node/src/receipts.rs
++++ b/node/src/receipts.rs
+@@ -31 +31 @@ fn replay_saved_witnesses_and_dependency_hashes() -> Result<()> {
+-    for (name, file, code) in [("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 5)] {
++    for (name, file, code) in [("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 7)] {
