@@ -61,3 +61,7 @@ Rows below are one-based positions in the paired array. Only differing exits are
 | 25 | `bad setup before cancellation` | 9 | 5 |
 | 27 | `payment at wrong index` | 6 | 5 |
 | 28 | `no output at selected index` | 1 | 3 |
+
+## Order Lock compiler comparison · Low · 2026-12-12
+
+[Reproduction, measurements and replay files](docs/development-040/README.md) cover 29 paired cases. Expected stable verdicts and bounded resource costs on identical sources. Compared with `1f465296`, both local development builds `3ebcd53b` and `5ee88b677` preserved every exit but changed the program and its costs. The two development executables match each other byte for byte. The ELF grew by 16 bytes and 28 fixtures use more cycles. Profile the common entry path while preserving exact witness and lock checks. The public fixtures remain pinned. Their exact cost snapshots reject the development output.
