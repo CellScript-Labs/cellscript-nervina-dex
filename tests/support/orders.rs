@@ -173,3 +173,41 @@ fn original_and_translated_order_lock() {
 fn decimal<S: serde::Serializer>(value: &u128, serializer: S) -> Result<S::Ok, S::Error> {
     serializer.serialize_str(&value.to_string())
 }
+
+/// Multiple defects are intentional. Remove the earliest failure to expose
+/// the next one. These controls have their own denominator.
+#[test]
+fn rejection_order() {
+    use Variation::*;
+    let overflow = |name, change, setup, code| Order { quote: u128::MAX, setup, ..order(name, code, change) };
+    let cases = [
+        overflow("malformed owner before setup", InvalidOwner, 8, 4),
+        overflow("setup before recipient", WrongReceiver, 8, 9),
+        overflow("recipient before total", WrongReceiver, 0, 6),
+        overflow("total before minimum", Normal, 0, 10),
+        Order { quote: PRICE + 1, ..order("minimum after valid total", 7, Normal) },
+        order("payment complete", 0, Normal),
+        Order { setup: 2, tokens: PRICE - 1, ..order("unit before token amount", 11, WrongUnit) },
+        Order { setup: 2, tokens: PRICE - 1, ..order("amount after correct unit", 12, Normal) },
+        Order { setup: 2, ..order("token payment complete", 0, Normal) },
+        overflow("setup before owner cancellation", OwnerAfter, 1, 9),
+        overflow("owner cancellation before total", OwnerAfter, 0, 0),
+    ];
+    let program = cellscript::compile_file_with_entry_lock(
+        "src/order.cell",
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        "unlock",
+    ).unwrap();
+    program.validate().unwrap();
+    let translated = cellscript::strip_vm_abi_trailer(&program.artifact_bytes);
+    let reference = std::fs::read("target/dex-lock").unwrap();
+    let mut rows = vec![];
+    for spec in cases {
+        let upstream = run(&reference, spec);
+        let cellscript = run(translated, spec);
+        assert_eq!(upstream["exit"], spec.expected_rust_exit, "{}", spec.name);
+        assert_eq!(upstream["tx_bytes"], cellscript["tx_bytes"]);
+        rows.push(json!({"fixture":spec,"upstream":upstream,"cellscript":cellscript}));
+    }
+    std::fs::write("target/rejection-order.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
+}
