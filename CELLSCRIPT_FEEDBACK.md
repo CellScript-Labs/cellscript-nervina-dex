@@ -29,3 +29,7 @@ At 1f465296, run `./scripts/node.sh` or inspect the [paired receipts](docs/signe
 ## Native host warning · Low · Open
 
 With the separate node lockfile, run `cargo test --locked --manifest-path node/Cargo.toml` on Rust 1.97.1 after preparation. Compiler 1f465296 emits a deprecated GenericArray::as_slice warning in src/cli/commands.rs at line 1402. Expect a warning-free downstream build. Review the digest comparison against the supported generic-array version.
+
+## Compiler comparison · Low · Measured regression
+
+On unchanged order source 749ec034 and upstream 87ad26c7, follow the [independent reproduction](docs/COMPILER_COMPARISON.md) to compare public 1f465296 with local 3ebcd53b. The desired outcome is stable or lower cost at equal coverage, with any additional checks explained. All 29 translated exit codes match the public ones. The later compiler adds 16 ELF bytes and 532 group cycles in total, while peak stack falls by 16 bytes. The separate iCKB settlement adds 21 DEX cycles. The public snapshot correctly rejects the later output. Compare the lowering and generated code for the smallest increasing case and the cancellation case before attributing these changes to any particular compiler pass. Keep the protocol revision and Rust binary fixed.
