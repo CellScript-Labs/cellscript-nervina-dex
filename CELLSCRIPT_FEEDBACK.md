@@ -137,3 +137,11 @@ The default guard collapsed insufficient payment into 5. An out-of-range output 
 ## 0.40 deployment identity · high migration impact
 
 Reproduce with [the signed replay](research/current/) at `b52e7e278`. The previous signed records bind a different executable. Keep their deployment identities and issue fresh signatures for the new deployment. The native input occurs at both index 1 and index 0. Both modes preserve empty Witness slots and reject changed commitments. The mixed-order VM runs preserve the first rejected input for each recorded transaction.
+
+## Dual-mode admission · compiler 48f9aa41b
+
+The [paired SDK replay](research/dual-sdk/) checks the same frozen
+transactions against compiled-source and independent admission. Earlier
+driver assumptions must follow the measured entry and receipt pin.
+The new replay checks both complete proof and effect digests and
+preserves the native and external witness boundaries.
