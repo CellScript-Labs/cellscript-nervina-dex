@@ -1,5 +1,9 @@
 # CellScript feedback · Nervina DEX
 
+## Authoring v16 · Migration evidence
+
+All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.
+
 ## External program identity and execution · High · Test fixture corrected
 
 Running the upstream sample currency at `87ad26c7` on CKB 0.207.0 failed during issuance with `InvalidInstruction` at `0x13fa6`. [The asset study](docs/TOKEN_ORDERS.md#asset-programs) records the original and separately rebuilt hashes. Use `./scripts/reference.sh` and compare the default build with `target/sudt`. The latter disables atomic instructions. This upstream build constraint leaves the original exchange program unchanged. Keep executable identity and actual Type execution in the acceptance record, even when upstream host tests pass.

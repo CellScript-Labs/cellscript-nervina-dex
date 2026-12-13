@@ -1,0 +1,550 @@
+[
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "before": {
+      "sha": "c0da57fee5c0cf1cb54da033be12b8283e470bf62d7046487f2138bc45891b03",
+      "bytes": 3040,
+      "facts": "f925c21d753c1b2477689a2a112ec233c31374839809b64c3a04d8e3cc8a21e0",
+      "plan": "47129735d3f2bda4bb7395cd9abf2693dfc8d562224ccd80e705b7a38a96d864",
+      "plans": 8,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "verify",
+          1664
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_cell_lock_u8",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    },
+    "after": {
+      "sha": "c0da57fee5c0cf1cb54da033be12b8283e470bf62d7046487f2138bc45891b03",
+      "bytes": 3040,
+      "facts": "f925c21d753c1b2477689a2a112ec233c31374839809b64c3a04d8e3cc8a21e0",
+      "plan": "65c831b5208ac96739be7a2e356595564e98f1173fcb28c4eef503eeaa1fec55",
+      "plans": 8,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "verify",
+          1664
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_cell_lock_u8",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "path": "src/native.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "src_native.cell-unlock",
+    "before": {
+      "sha": "9f3eb13ec4f010d8a7dc78873ae466c89127f546dc1a70b3d52bfaa63d6b1495",
+      "bytes": 6104,
+      "facts": "35b258472bba4ad77c4b198195dafc98a8288479cc50bef7ca23d61d29a4d58e",
+      "plan": "1587fb02f7037fed14fb779875316a96edc49fa8ff514cb52e26c41d2a50c520",
+      "plans": 23,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "unlock",
+          2144
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_size",
+          32
+        ],
+        [
+          "__ckb_cell_data_u64_le",
+          0
+        ],
+        [
+          "__ckb_cell_has_type",
+          64
+        ],
+        [
+          "__ckb_cell_lock_hash",
+          64
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64
+        ],
+        [
+          "__ckb_current_script_hash",
+          16
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          1280
+        ]
+      ]
+    },
+    "after": {
+      "sha": "9f3eb13ec4f010d8a7dc78873ae466c89127f546dc1a70b3d52bfaa63d6b1495",
+      "bytes": 6104,
+      "facts": "35b258472bba4ad77c4b198195dafc98a8288479cc50bef7ca23d61d29a4d58e",
+      "plan": "a3e623a1446c59dd790f4fc21fb6d1cdb72ea6edbd1f6dbfea26f985331fb3ab",
+      "plans": 23,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "unlock",
+          2144
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_size",
+          32
+        ],
+        [
+          "__ckb_cell_data_u64_le",
+          0
+        ],
+        [
+          "__ckb_cell_has_type",
+          64
+        ],
+        [
+          "__ckb_cell_lock_hash",
+          64
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64
+        ],
+        [
+          "__ckb_current_script_hash",
+          16
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          1280
+        ]
+      ]
+    }
+  },
+  {
+    "path": "src/order.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "src_order.cell-unlock",
+    "before": {
+      "sha": "bab20b2cc0a1d3065564e71a193b49e3b1e94b5a3c09bf9711b93e48624b0922",
+      "bytes": 6408,
+      "facts": "054f31400c7dbb0e0bff9a409e1acc4cd6c0fef00b437185fd03c585b822b70d",
+      "plan": "46023c037bedd2642bd477cfcea7aaea5fd557ed3b4eaab264d646a6c46f4572",
+      "plans": 35,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "owner_word",
+          128
+        ],
+        [
+          "verify_payment",
+          768
+        ],
+        [
+          "unlock",
+          1952
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_size",
+          32
+        ],
+        [
+          "__ckb_cell_data_u64_le",
+          0
+        ],
+        [
+          "__ckb_cell_has_type",
+          64
+        ],
+        [
+          "__ckb_cell_lock_hash",
+          64
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_cell_lock_u8",
+          0
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64
+        ],
+        [
+          "__ckb_current_script_hash",
+          16
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    },
+    "after": {
+      "sha": "bab20b2cc0a1d3065564e71a193b49e3b1e94b5a3c09bf9711b93e48624b0922",
+      "bytes": 6408,
+      "facts": "054f31400c7dbb0e0bff9a409e1acc4cd6c0fef00b437185fd03c585b822b70d",
+      "plan": "8a935db8879701c115b977b9f59e4203bd7fe23df84e254826d964323e97eaaa",
+      "plans": 35,
+      "strict": 0,
+      "checked": true,
+      "frames": [
+        [
+          "owner_word",
+          128
+        ],
+        [
+          "verify_payment",
+          768
+        ],
+        [
+          "unlock",
+          1952
+        ],
+        [
+          "__cellscript_abort",
+          0
+        ],
+        [
+          "__cellscript_exact_read_cached",
+          0
+        ],
+        [
+          "__cellscript_memcmp_fixed",
+          0
+        ],
+        [
+          "__cellscript_memcpy_fixed",
+          0
+        ],
+        [
+          "__cellscript_memzero_fixed",
+          0
+        ],
+        [
+          "__cellscript_require_exact_size",
+          0
+        ],
+        [
+          "__cellscript_require_min_size",
+          0
+        ],
+        [
+          "__ckb_cell_capacity",
+          32
+        ],
+        [
+          "__ckb_cell_count",
+          64
+        ],
+        [
+          "__ckb_cell_data_size",
+          32
+        ],
+        [
+          "__ckb_cell_data_u64_le",
+          0
+        ],
+        [
+          "__ckb_cell_has_type",
+          64
+        ],
+        [
+          "__ckb_cell_lock_hash",
+          64
+        ],
+        [
+          "__ckb_cell_lock_size",
+          32
+        ],
+        [
+          "__ckb_cell_lock_u8",
+          0
+        ],
+        [
+          "__ckb_cell_type_hash",
+          64
+        ],
+        [
+          "__ckb_current_script_hash",
+          16
+        ],
+        [
+          "__ckb_source_group_input",
+          0
+        ],
+        [
+          "__ckb_source_input",
+          0
+        ],
+        [
+          "__ckb_source_output",
+          0
+        ],
+        [
+          "_cellscript_entry",
+          0
+        ]
+      ]
+    }
+  }
+]
