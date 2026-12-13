@@ -1,0 +1,5 @@
+89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692  target/dex-lock
+76ce43ec72d763172b1e482495bcd9ec68199b27895a67ef79d22ab0c38a2a83  target/sudt
+bab20b2cc0a1d3065564e71a193b49e3b1e94b5a3c09bf9711b93e48624b0922  target/artifacts/order.elf
+9f3eb13ec4f010d8a7dc78873ae466c89127f546dc1a70b3d52bfaa63d6b1495  target/artifacts/native.elf
+b1a962cb43d88e777d9df0aa4e67270ee758d9abdd18b1c56b106a5eed149af9  .deps/ckb-sdk-rust/src/test-data/simple_udt
