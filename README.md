@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+**[0.40 signed deployment](research/current/)** — Two signed deployments exercise native orders with Rust orders. Two additional settlements use Nervina and standard sUDT scripts.
+
 **[Existing token settlement](docs/TOKEN_ORDERS.md)** · Two real external sUDT programs, a shared buyer, two independent makers, one atomic fill and a signed spend of the proceeds.
 
 **[Original and native orders in one transaction](docs/MIXED_ORDERS.md)** · A buyer settles two independent makers. A maker can also sign an atomic cancellation and repost, then the new order can be filled. Two deployments exercise both first-failure orders.

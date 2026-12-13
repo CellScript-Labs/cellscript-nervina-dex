@@ -1,0 +1,80 @@
+{
+  "filled": {
+    "cycles": 1734474,
+    "orders": [
+      {
+        "code_cell_shannons": 1287700000000,
+        "elf_bytes": 12816,
+        "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+        "exit": 0,
+        "group_cycles": 42510,
+        "script_hash": "ff9bbd1a461e21f02f97861862372128495fd6cfb9972db85739fbdf39797c9e",
+        "stack_bytes": 1472,
+        "touched_bytes": 557056,
+        "tx_bytes": 747
+      },
+      {
+        "code_cell_shannons": 616500000000,
+        "elf_bytes": 6104,
+        "elf_sha256": "9f3eb13ec4f010d8a7dc78873ae466c89127f546dc1a70b3d52bfaa63d6b1495",
+        "exit": 0,
+        "group_cycles": 13637,
+        "script_hash": "0f62627a51b7d7df77f3a79df20d4bb942ee26dc58b7e50857e74b1c12c3ff31",
+        "stack_bytes": 3488,
+        "touched_bytes": 16384,
+        "tx_bytes": 747
+      }
+    ],
+    "tx_bytes": 747,
+    "wallet_cycles": 1678327
+  },
+  "legacy": {
+    "cycles": 1690423,
+    "orders": [],
+    "tx_bytes": 709,
+    "wallet_cycles": 1690423
+  },
+  "posted": {
+    "cycles": 1688960,
+    "orders": [],
+    "tx_bytes": 521,
+    "wallet_cycles": 1688960
+  },
+  "renewed": {
+    "cycles": 1703238,
+    "orders": [
+      {
+        "code_cell_shannons": 1287700000000,
+        "elf_bytes": 12816,
+        "elf_sha256": "89bb46fd6d163493852dff0cf1dcda670bcc032bd8bc93d3052fe0bdc6665692",
+        "exit": 0,
+        "group_cycles": 24279,
+        "script_hash": "ff9bbd1a461e21f02f97861862372128495fd6cfb9972db85739fbdf39797c9e",
+        "stack_bytes": 1472,
+        "touched_bytes": 557056,
+        "tx_bytes": 610
+      }
+    ],
+    "tx_bytes": 610,
+    "wallet_cycles": 1678959
+  },
+  "settled": {
+    "cycles": 1735555,
+    "orders": [
+      {
+        "code_cell_shannons": 616500000000,
+        "elf_bytes": 6104,
+        "elf_sha256": "9f3eb13ec4f010d8a7dc78873ae466c89127f546dc1a70b3d52bfaa63d6b1495",
+        "exit": 0,
+        "group_cycles": 11728,
+        "script_hash": "03aa1b8fe5bffc01c010974adf0dd49c68f08e1f6ed48db504c7712c86365c08",
+        "stack_bytes": 3488,
+        "touched_bytes": 16384,
+        "tx_bytes": 549
+      }
+    ],
+    "tx_bytes": 549,
+    "wallet_cycles": 1723827
+  },
+  "swapped_first_input": 1
+}
