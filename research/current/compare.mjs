@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const json = path => JSON.parse(readFileSync(path))
-const control = json('research/mixed-bundle/evidence.json')
-const rows = json('research/current/evidence.json')
+const control = json(new URL('../mixed-bundle/evidence.json', import.meta.url))
+const rows = json(new URL('evidence.json', import.meta.url))
 const [dir] = process.argv.slice(2)
 const elf = readFileSync(dir + '/order.elf')
 assert.equal(elf.length, 6104)
