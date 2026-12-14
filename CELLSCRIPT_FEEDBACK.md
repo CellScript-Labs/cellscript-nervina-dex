@@ -4,6 +4,17 @@
 
 40 paired numeric exits match, including 25 rejections. See the [VM measurements and replay](docs/DEFAULT.md). The additional ordering fixtures cover competing errors. Keep the typed order design separate when comparing wire layouts and original exit numbers.
 
+## Owner comparison cost on 0.40
+
+The [two-prefix control](tests/support/orders.rs) used 14,692 and 14,708
+group cycles with the default image. The [v17 native image](research/checked-v17/entries.json)
+reproduced by [a9a4ae8f](https://github.com/CellScript-Labs/CellScript/commit/a9a4ae8f20b75fb82683792925f8b8f90c277bdb)
+used 9,218 and 9,234. Each prefix keeps its own original ceiling. The
+absolute difference between them must stay within 16 cycles. Both
+transactions must succeed and use the same program, stack, touched
+memory and transaction length within each build. The default ledger
+continues to check its exact historical measurements separately.
+
 ## Authoring v16 · Migration evidence
 
 All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.

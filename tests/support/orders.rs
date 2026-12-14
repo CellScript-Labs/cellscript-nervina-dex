@@ -257,7 +257,8 @@ fn native_owner_comparison_cost() {
     let owner = ctx.build_script(&aux, vec![0x31; 20].into()).unwrap().calc_script_hash();
     let mut observations = vec![];
     // Same width and setup. Only one byte in the unrelated Lock arguments changes.
-    for (first, expected_prefix, cycles) in [(0u8, 0, 14692), (128u8, 1, 14708)] {
+    let mut costs = [0u64; 2];
+    for (first, expected_prefix, limit) in [(0u8, 0, 14_692), (128u8, 1, 14_708)] {
         let mut args = vec![0x32; 20];
         args[..4].copy_from_slice(&[first, 0, 0, 0]);
         let decoy = ctx.build_script(&aux, Bytes::from(args.clone())).unwrap().calc_script_hash();
@@ -266,9 +267,15 @@ fn native_owner_comparison_cost() {
         let data = execute_with_decoy(&elf, case, Encoding::Native, args);
         let order = hex::decode(data["script_hash"].as_str().unwrap()).unwrap();
         assert_ne!(order[0], decoy.as_slice()[0]);
-        assert_eq!(data["group_cycles"], cycles);
+        assert_eq!(data["exit"], 0);
+        let cycles = data["group_cycles"].as_u64().unwrap();
+        assert!((1..=limit).contains(&cycles), "prefix {equal} cost {cycles} cycles, limit {limit}");
+        costs[equal] = cycles;
         observations.push(data);
     }
+    // An optimized comparison can stop depending on the first unequal byte.
+    assert!(costs[0].abs_diff(costs[1]) <= 16, "owner comparison costs {costs:?}");
+    eprintln!("owner comparison cycles by matching prefix length {costs:?}");
     for field in ["script_hash", "elf_sha256", "stack_bytes", "touched_bytes", "tx_bytes", "exit"] {
         assert_eq!(observations[0][field], observations[1][field]);
     }
