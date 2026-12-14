@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+[Signed replay on 0.40](research/checked-v17/) covers 3 entries and 88 proof records in each admission mode. Both modes passed 16 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
+
 **[0.40 default build](docs/DEFAULT.md)** · 40 paired numeric exits match, including 25 rejections. [Signed SDK replay](research/mixed-bundle/)
 
 **[0.40 signed deployment](research/current/)** — Two signed deployments exercise native orders with Rust orders. Two additional settlements use Nervina and standard sUDT scripts.

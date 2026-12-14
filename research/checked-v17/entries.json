@@ -1,0 +1,56 @@
+[
+  {
+    "path": "src/main.cell",
+    "kind": "action",
+    "name": "verify",
+    "entry": "src_main.cell-verify",
+    "scope": "nervina-dex",
+    "bytes": 2744,
+    "elf": "9d32e1a07daedc19b5fde192e1af36cdb957b67cfb956f09bd9eb0afb66a3e38",
+    "effects": "f925c21d753c1b2477689a2a112ec233c31374839809b64c3a04d8e3cc8a21e0",
+    "plans": 8,
+    "proof": "65c831b5208ac96739be7a2e356595564e98f1173fcb28c4eef503eeaa1fec55",
+    "selectors": "8d8fbfca24d48fe19e4623da046461e40e47a99b73b39b38cc1636f343522dc7",
+    "tests": [
+      10,
+      0,
+      2
+    ]
+  },
+  {
+    "path": "src/native.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "src_native.cell-unlock",
+    "scope": "nervina-dex",
+    "bytes": 5584,
+    "elf": "2f7bafa9648d72655286f0aae5bbc87c376997d3dc017f32746753fb0c28ad39",
+    "effects": "35b258472bba4ad77c4b198195dafc98a8288479cc50bef7ca23d61d29a4d58e",
+    "plans": 23,
+    "proof": "a3e623a1446c59dd790f4fc21fb6d1cdb72ea6edbd1f6dbfea26f985331fb3ab",
+    "selectors": "bd71e8de9a1f134c019fbd59de5b6b6a6d7ebe7f8a8974effcac1ad10e3f5b61",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  },
+  {
+    "path": "src/order.cell",
+    "kind": "lock",
+    "name": "unlock",
+    "entry": "src_order.cell-unlock",
+    "scope": "nervina-dex",
+    "bytes": 6448,
+    "elf": "0094c01a11bb6d454a64a96075ed2dd4e80d8e283f37106366bd9024dadd4e2d",
+    "effects": "9bbd7352220e7a695b25eb9d00396860cc79abae9f3ee6fbf1e87d4e72e3f2cb",
+    "plans": 57,
+    "proof": "b4b2aeac7c726d1c73f30903414598ad8d6fe4c0ac0cf2a0884ff4ef32b7c342",
+    "selectors": "017305f8fb41279a9afff4c806a76a49d290a6bb87f94d1975412fd5e858cc28",
+    "tests": [
+      3,
+      0,
+      9
+    ]
+  }
+]
