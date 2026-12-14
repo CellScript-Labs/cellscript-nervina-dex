@@ -16,8 +16,8 @@ root=$PWD
   mkdir -p build/debug
   cp "$root/target/artifacts/order.elf" build/debug/dex-lock
   cp build/release/sudt build/debug/
-  CAPSULE_TEST_ENV=debug cargo +1.97.1 test --locked -p tests --lib _success | tee "$root/target/upstream-success.log"
-  grep -Fq 'test result: ok. 3 passed;' "$root/target/upstream-success.log"
+  CAPSULE_TEST_ENV=debug cargo +1.97.1 test --locked -p tests --lib | tee "$root/target/upstream-replaced.log"
+  grep -Fq 'test result: ok. 13 passed;' "$root/target/upstream-replaced.log"
 )
 
 cargo test --locked --manifest-path node/Cargo.toml

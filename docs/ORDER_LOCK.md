@@ -1,5 +1,7 @@
 # Nervina DEX order Lock
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/ORDER_LOCK.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 ## Replay at 87ad26c7
 
 Run `./scripts/check.sh`. The [reference builder](../scripts/reference.sh) uses the upstream Rust toolchain nightly-2023-12-04 for the two release binaries with the original Cargo.lock, RISC-V IMAC target, Clang and llvm-ar. Target flags suppress the host compiler's unsupported warning options and unused driver arguments in ckb-std. No upstream file is patched. Rust 1.97.1 runs the host tests. The upstream [argument parser](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/helper.rs) and [entry](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) define the reference.

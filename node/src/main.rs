@@ -101,7 +101,8 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64, native:
     let base = &genesis["transactions"][0];
     let always = always_success_dep(base["hash"].as_str().context("genesis cellbase")?);
     let secp = ckb_hash_hex(&decode_hex(base["outputs_data"][1].as_str().context("secp code")?)?);
-    let secp_dep = json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
+    let secp_dep =
+        json!({"out_point":out_point(genesis["transactions"][1]["hash"].as_str().context("dep groups")?,0),"dep_type":"dep_group"});
     let (owner_key, owner) = user(&json!(&secp))?;
     let (buyer_key, buyer) = user(&json!(&secp))?;
     ensure!(owner != buyer);
@@ -141,8 +142,7 @@ fn run(net: &mut CkbDevnet, genesis: &Value, file: &str, rejection: i64, native:
     let unsigned = net.dry_run_rejects(&fill, "missing buyer signature", Some("Inputs[1].Lock"), Some(&secp), Some(-2))?;
     sign(&mut fill, 1, &buyer_key)?;
     let filled = commit(net, &fill, "buyer pays exact price")?;
-    let mut cancel =
-        build(&[input(&posted, 1), input(&posted, 2)], vec![output(PRINCIPAL * 2, &owner)], vec![code_dep, secp_dep])?;
+    let mut cancel = build(&[input(&posted, 1), input(&posted, 2)], vec![output(PRINCIPAL * 2, &owner)], vec![code_dep, secp_dep])?;
     let no_owner = net.dry_run_rejects(&cancel, "missing owner signature", Some("Inputs[1].Lock"), Some(&secp), Some(-2))?;
     sign(&mut cancel, 1, &owner_key)?;
     let cancelled = commit(net, &cancel, "owner cancels")?;
@@ -166,7 +166,7 @@ fn main() -> Result<()> {
     net.start()?;
     let genesis = net.get_block_by_number(0)?;
     let reference = run(&mut net, &genesis, "target/dex-lock", 7, false)?;
-    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 5, false)?;
+    let translated = run(&mut net, &genesis, "target/artifacts/order.elf", 7, false)?;
     let native = run(&mut net, &genesis, "target/artifacts/native.elf", 5, true)?;
     let report = json!({"ckb":version.trim(),"revision":pin,"binary_sha256":sha256_hex(&fs::read(binary)?),
         "genesis":genesis["header"]["hash"],"original":reference,"cellscript":translated,"native":native});

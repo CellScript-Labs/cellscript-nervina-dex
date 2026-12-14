@@ -2,7 +2,7 @@ module nervina::payment;
 
 // Single order, absent owner input. The embedded owner Script has empty args.
 // Both Scripts use the 53-byte Molecule prefix. The quote starts after the owner.
-action verify() {
+pub action verify() {
     let order = source::input(0);
     let payment = source::output(0);
     require ckb::cell_lock_size(order) >= 123;

@@ -80,6 +80,7 @@ fn main() {
     let module = compile_ordinary_module(root, "dev", Default::default(), entry.clone()).unwrap();
     let independent = compile_module(root, "dev", Default::default(), entry).unwrap();
     let [elf, metadata, record, map] = independent.bundle();
+    assert_eq!(elf, fs::read("target/artifacts/native.elf").unwrap());
     assert_eq!(hash(elf), saved["posted"]["tx"]["outputs"][0]["lock"]["code_hash"]);
     assert_eq!(module.artifact(), elf);
     assert_eq!(format!("0x{}", hex::encode(Sha256::digest(elf))), saved["sha256"][1]);
@@ -143,12 +144,9 @@ fn review(work: &Path, saved: &Value, network: &Value, items: &[Value], series: 
     let tx = &receipt["tx"];
     let original: packed::Transaction = serde_json::from_value::<ckb_jsonrpc_types::Transaction>(tx.clone()).unwrap().into();
     let (parents, ins, outs, head) = match stage {
-        "filled" if saved.get("issued").is_some() => (
-            vec![("posted", 0), ("posted", 1), ("issued", 0)],
-            vec!["legacy", "native", "wallet"],
-            vec!["alice", "bob", "change"],
-            1,
-        ),
+        "filled" if saved.get("issued").is_some() => {
+            (vec![("posted", 0), ("posted", 1), ("issued", 0)], vec!["legacy", "native", "wallet"], vec!["alice", "bob", "change"], 1)
+        }
         "filled" => (
             vec![("legacy", 0), ("posted", 0), ("deployment", 4)],
             vec!["legacy", "native", "wallet"],

@@ -72,8 +72,7 @@ fn graph(r: &Value) -> Value {
         }
         let cycles = verify(&ctx, &signed, &r[stage]);
         let wallet = ctx.get_cell(inputs.last().unwrap()).unwrap().0.lock();
-        let wallet_cycles =
-            cost_trace::measure(&ctx, &signed, &wallet, ScriptGroupType::Lock, LIMIT).authoritative_cycles.unwrap();
+        let wallet_cycles = cost_trace::measure(&ctx, &signed, &wallet, ScriptGroupType::Lock, LIMIT).authoritative_cycles.unwrap();
         let mut sum = wallet_cycles;
         let mut orders = vec![];
         for (slot, index) in programs_used.into_iter().enumerate() {

@@ -24,11 +24,10 @@ The [results](evidence.json) cover both assurance modes. Each rejects all six at
 
 ## Reproduce
 
-This optional test uses the [compiler revision](compiler.rev) and [CKB SDK revision](sdk.rev). The compiler revision may be unavailable in a public clone. The public CI tests the signed VM records on the public compiler pin. Use the repository prerequisites and Node 22.18 or later.
+Use a full clone, Node 22.18 or newer with npm and the [project prerequisites](../../README.md#reproduce). From the repository root, run
 
-```bash
-./scripts/check.sh
-research/mixed-bundle/replay.sh /path/to/CellScript /path/to/ckb-sdk-rust
+```sh
+./research/mixed-bundle/replay.sh
 ```
 
-The script exports the pinned commits to disposable directories below `target`, compiles the two builders and compares the full evidence file. It does not submit any transactions. The build setup and admission helpers adapt the MIT-licensed [Co-Build pilot](https://github.com/CellScript-Labs/cellscript-cobuild/tree/b6193d6cbd96a90a421d0d40a0239efa633f5a27/research/mixed-bundle). Each repository carries the code it needs.
+The [default build](../../docs/DEFAULT.md) uses the [compiler](compiler.rev) and [SDK](sdk.rev) pinned here. The replay regenerates and compares the checked transactions.

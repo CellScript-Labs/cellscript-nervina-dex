@@ -1,5 +1,7 @@
 # Nervina DEX in CellScript
 
+**[0.40 default build](docs/DEFAULT.md)** · 40 paired numeric exits match, including 25 rejections. [Signed SDK replay](research/mixed-bundle/)
+
 **[0.40 signed deployment](research/current/)** — Two signed deployments exercise native orders with Rust orders. Two additional settlements use Nervina and standard sUDT scripts.
 
 **[Existing token settlement](docs/TOKEN_ORDERS.md)** · Two real external sUDT programs, a shared buyer, two independent makers, one atomic fill and a signed spend of the proceeds.
@@ -10,7 +12,7 @@
 
 **[Script argument cost study](research/entry-frame/)** · The same native source uses 4,096 fewer stack bytes on each mapped request. Both signed order operations save 274 group cycles.
 
-**Experimental research at the original compiler pin.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
+**Experimental research.** The order Lock agrees with the original Rust program on 29 paired CKB-VM verdicts. Signed CKB orders, settlement and cancellation have committed on a pinned local node. Do not use these artifacts to control funds.
 
 | Reference | Identity |
 | --- | --- |
@@ -18,7 +20,7 @@
 | Original authors | Nervina Labs, including dylan, Dylan Duan, cipher wang and zhangyaning · [Full upstream history](https://github.com/nervina-labs/ckb-dex-contract/commits/87ad26c74958bbc95d458df9133cdc32bfcd386d) |
 | Upstream license | No repository-wide license found at this pin |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `1f465296`](https://github.com/CellScript-Labs/CellScript/commit/1f465296582894c0269e890a6fd05c8f9fc1e1b8), Edition 2027, authoring v14 |
+| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
 
 ## Maintainer Invitation
 
@@ -32,7 +34,7 @@ Until such an arrangement is established, this repository remains an independent
 
 ## 0.40 Failure ABI trial
 
-The mapped original-layout Nervina DEX Lock matched **29/29 verdicts and numeric exits** in the original paired corpus. All 17 rejections agreed, up from 2/17 on the historical translation. See the [separate source, signed node trials, costs and replay instructions](research/failure-abi/README.md). The default build and the results below retain the original compiler pin.
+The mapped original-layout Nervina DEX Lock matched **29/29 verdicts and numeric exits** in the original paired corpus. All 17 rejections agreed, up from 2/17 on the historical translation. See the [separate source, signed node trials, costs and replay instructions](research/failure-abi/README.md). The default build now uses these errors.
 
 ## What runs today
 
@@ -46,12 +48,14 @@ The Lock checks owner cancellation, payment position and optional token settleme
 
 ## Reproduce
 
+Use a full Git clone and Node 22.18 or newer with npm for the signed SDK replay.
+
 On Linux x86-64, install Node.js 22.18 or later, Git, Bash, Rust via rustup, Clang and LLVM tools and standard build tools. The first run needs network access.
 
 ```bash
 rustup toolchain install 1.97.1 --profile minimal
 rustup toolchain install nightly-2023-12-04 --profile minimal --target riscv64imac-unknown-none-elf
-./scripts/check.sh
+./research/mixed-bundle/replay.sh
 ```
 
 The script prepares pinned source dependencies locally and runs locked Cargo builds and tests. No sibling CellScript checkout is required. The build writes RISC-V ELF, metadata, lowering records and source maps to `target/artifacts` and passes all four to the independent checker. The Lock replay compares `target/orders.json` with [paired rows](docs/orders.json). The Type replay writes `target/measurements.json` and checks it against the [recorded rows](docs/measurements.json). See [handover notes](docs/HANDOVER.md) before changing a pin.

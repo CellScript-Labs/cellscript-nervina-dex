@@ -8,8 +8,7 @@ fn main() {
     for name in ["native", "main", "order"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
-        let opts =
-            CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
+        let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
         let program = if name != "main" {
             cellscript::compile_file_with_entry_lock(src.as_str(), opts, "unlock")
         } else {

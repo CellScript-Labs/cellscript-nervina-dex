@@ -1,6 +1,6 @@
 {
   "upstream": "87ad26c74958bbc95d458df9133cdc32bfcd386d",
-  "compiler": "1f465296582894c0269e890a6fd05c8f9fc1e1b8",
+  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
   "files": {
     "signed.json": {
       "/cellscript/cancelled": {
@@ -21,7 +21,7 @@
             "output_type": null
           }
         ],
-        "sha256": "044188c2f848b27d2733e6bf09941c65a58064ffb948853a13a9616f06d5f4eb"
+        "sha256": "09d4968f39bde659a39536b2981ddc6137354228e733bff7ccd87e7efef369c2"
       },
       "/cellscript/deployment": {
         "input_count": 5,
@@ -46,7 +46,7 @@
             "output_type": null
           }
         ],
-        "sha256": "fbb0339cf09cde35998bde6e27fd9d64666f2390b74aa14cc8b2e706ef4d724b"
+        "sha256": "66e133db941f032befa766c8640576a58264f0397b37458eff500bf5d8f49aff"
       },
       "/cellscript/posted": {
         "input_count": 1,
@@ -62,7 +62,7 @@
             "output_type": null
           }
         ],
-        "sha256": "b55b6cb3ef9c13973aa6b7c509e545dea02ea27463e599b34ec9267d7c3686c1"
+        "sha256": "3aff8ebcb8d70f23b77f9f0529243036bc6aae11d4d8cc53bbd11ce65f6ea02e"
       },
       "/original/cancelled": {
         "input_count": 2,
@@ -82,7 +82,7 @@
             "output_type": null
           }
         ],
-        "sha256": "70b7ec2534f16f18df9d86e2c46d426672d92998a36543174bee35b0c3d66a29"
+        "sha256": "837d4e7a9b4ed33d492714b6495896d665cfa0a81ae87e4beab108f88dc4e20f"
       },
       "/original/deployment": {
         "input_count": 7,
@@ -107,7 +107,7 @@
             "output_type": null
           }
         ],
-        "sha256": "448b829103141f752ea200f7e27e90349fafc7ab72ac1d77c618fab670cd5374"
+        "sha256": "9976112f3a1f30ea6ff3a4d7f4957fd15fe7aa6ac3646c3f5ce39918c3fd9a7b"
       },
       "/original/posted": {
         "input_count": 1,
@@ -123,7 +123,7 @@
             "output_type": null
           }
         ],
-        "sha256": "5c5feb884436efd3e69ea416afece4fbacaf7493242ae93fc6b7bd42ed3818b2"
+        "sha256": "bab95afb1a46c37a8534465a444e186ec6b71020c76f0d89ead177e37500712f"
       }
     }
   }

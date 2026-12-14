@@ -35,7 +35,8 @@ pub(super) fn run(net: &mut CkbDevnet, genesis: &Value, currency_path: &str, exc
     let old = fs::read("target/dex-lock")?;
     let new = fs::read("target/artifacts/native.elf")?;
     let token = fs::read(currency_path)?;
-    let currency = json!({"code_hash":ckb_hash_hex(&token),"hash_type":"data2","args":hex0x(script(&issuer)?.calc_script_hash().as_slice())});
+    let currency =
+        json!({"code_hash":ckb_hash_hex(&token),"hash_type":"data2","args":hex0x(script(&issuer)?.calc_script_hash().as_slice())});
     let unit = script(&currency)?.calc_script_hash();
     let mut outputs = Vec::new();
     let mut elf_capacity = 0;
@@ -47,8 +48,7 @@ pub(super) fn run(net: &mut CkbDevnet, genesis: &Value, currency_path: &str, exc
     let funding = net.collect_spendable(elf_capacity + 4 * PRINCIPAL)?;
     let remaining = funding["total_capacity"].as_u64().context("capacity")? - elf_capacity - 2 * PRINCIPAL;
     outputs.extend([output(PRINCIPAL, &a), output(PRINCIPAL, &b), output(remaining, &issuer)]);
-    let mut setup =
-        build(funding_cells(&funding), outputs, vec![always_success_dep(base["hash"].as_str().context("cellbase")?)])?;
+    let mut setup = build(funding_cells(&funding), outputs, vec![always_success_dep(base["hash"].as_str().context("cellbase")?)])?;
     for (i, code) in [&old, &new, &token].into_iter().enumerate() {
         setup["outputs_data"][i] = json!(hex0x(code));
     }

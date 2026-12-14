@@ -1,5 +1,7 @@
 # Native terms and existing orders
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/NATIVE_ORDERS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 Use [the typed Lock](../src/native.cell) for the new research deployment. Its arguments bind the maker, setup flags, quoted amount and payment asset at posting time. A taker cannot select new terms by writing a witness. For [the original ABI](../src/order.cell), continue to supply the serialized maker Script and big-endian price. Existing orders remain governed by the deployed Lock. Moving to a new identity requires an authorized spend, such as a cancellation and a new posting, with separate attention to atomicity.
 
 [The mixed-deployment study](MIXED_ORDERS.md) executes one joint fill and one atomic cancellation and repost on each of two local chains. It also verifies the new order in a later spend.

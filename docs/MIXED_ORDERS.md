@@ -1,5 +1,7 @@
 # Settling and replacing an existing order
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/MIXED_ORDERS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 A buyer can fill an original Rust order and a native CellScript order atomically. The old maker can also cancel and repost a second order atomically. These are different operations with different authorization requirements. Both were exercised on two disposable CKB 0.207.0 chains with fresh keys using the [upstream revision](../upstream.rev), [public compiler](../compiler.rev) and [pinned node](../node/ckb.rev).
 
 ## One payment transaction

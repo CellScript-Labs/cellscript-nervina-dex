@@ -83,8 +83,7 @@ pub(super) fn run(net: &mut CkbDevnet, genesis: &Value) -> Result<Value> {
     )?;
     sign(&mut a, 0, &alice_key)?;
     let legacy = commit(net, &a, "Alice posts two original Rust orders")?;
-    let mut b =
-        build(&[input(&deployment, 3)], vec![output(PRINCIPAL, &new_order), output(PRINCIPAL, &bob)], vec![wallet.clone()])?;
+    let mut b = build(&[input(&deployment, 3)], vec![output(PRINCIPAL, &new_order), output(PRINCIPAL, &bob)], vec![wallet.clone()])?;
     sign(&mut b, 0, &bob_key)?;
     let posted = commit(net, &b, "Bob posts a native order")?;
 

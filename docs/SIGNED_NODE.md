@@ -1,5 +1,7 @@
 # Signed CKB settlement and cancellation
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/SIGNED_NODE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 This page records the two original-layout programs. The [node experiment](../node/src/main.rs) now also executes the [typed order Lock](NATIVE_ORDERS.md) on a fresh local CKB integration chain. The [node pin](https://github.com/nervosnetwork/ckb/tree/f7fa4436737756f97a24e254f22c13a36316ecea) is 0.207.0. [The recorded run](signed.json) used executable SHA-256 `1324c336361f7293914cccd691ce9fe249a122b49a02800d82607a49c6f9644b`. The pinned [integration spec](https://github.com/nervosnetwork/ckb/blob/f7fa4436737756f97a24e254f22c13a36316ecea/test/template/specs/integration.toml) uses dummy mining and zero cellbase maturity. The pool allows zero fees. All RPC and P2P listeners are local. The test never reads a wallet.
 
 ## Reproduce

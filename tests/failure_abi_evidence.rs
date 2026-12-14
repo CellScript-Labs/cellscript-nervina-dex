@@ -12,7 +12,7 @@ fn historical_inputs_and_original_programs_bind_every_mapped_exit() {
     let root = "research/failure-abi";
     let mut changed = 0;
     for (name, count, historical) in
-        [("orders", 29, "docs/orders.json"), ("rejection-order", 11, "research/failure-abi/original-order.json")]
+        [("orders", 29, "docs/orders.json"), ("rejection-order", 11, "docs/rejection-order.json")]
     {
         let archived = rows(historical);
         let unannotated = rows(&format!("{root}/control/{name}.json"));
@@ -20,8 +20,8 @@ fn historical_inputs_and_original_programs_bind_every_mapped_exit() {
         assert_eq!((archived.len(), unannotated.len(), mapped.len()), (count, count, count));
         for ((mut original, mut control), mut candidate) in archived.into_iter().zip(unannotated).zip(mapped) {
             let expected = original["upstream"]["exit"].as_i64().unwrap();
-            let before = original["cellscript"]["exit"].as_i64().unwrap();
-            assert_eq!(control["cellscript"]["exit"], before);
+            let before = control["cellscript"]["exit"].as_i64().unwrap();
+            assert_eq!(original["cellscript"]["exit"], expected);
             assert_eq!(candidate["cellscript"]["exit"], expected);
             assert_eq!(before == 0, expected == 0);
             if name != "rejection-order" && before != expected {

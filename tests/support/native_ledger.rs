@@ -69,11 +69,9 @@ fn rejects(ctx: &Context, transaction: TransactionView, case: &Value) {
 fn replay(report: Value) -> Value {
     assert_eq!(report["genesis"], "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5");
     let mut measured = vec![];
-    for (profile, file) in [
-        ("original", "target/dex-lock"),
-        ("cellscript", "target/artifacts/order.elf"),
-        ("native", "target/artifacts/native.elf"),
-    ] {
+    for (profile, file) in
+        [("original", "target/dex-lock"), ("cellscript", "target/artifacts/order.elf"), ("native", "target/artifacts/native.elf")]
+    {
         let mut ctx = ledger();
         let run = &report[profile];
         let elf = fs::read(file).unwrap();
@@ -115,9 +113,8 @@ fn replay(report: Value) -> Value {
             rows.push(json!({"stage":stage,"cycles":cycles,"wallet_cycles":wallet_cycles,"order":observation}));
             insert(&mut ctx, &run[stage], &signed);
         }
-        measured.push(
-            json!({"profile":profile,"posted_cycles":post_cycles,"posted_bytes":post.data().as_slice().len(),"spends":rows}),
-        );
+        measured
+            .push(json!({"profile":profile,"posted_cycles":post_cycles,"posted_bytes":post.data().as_slice().len(),"spends":rows}));
     }
     json!(measured)
 }

@@ -196,6 +196,7 @@ fn original_and_translated_order_lock() {
         let a = run(&reference, spec);
         assert_eq!(a["exit"], spec.expected_rust_exit);
         let b = run(translated, spec);
+        assert_eq!(b["exit"], a["exit"]);
         assert_eq!(a["tx_bytes"], b["tx_bytes"]);
         rows.push(json!({"fixture":spec,"upstream":a,"cellscript":b}));
     }
@@ -256,7 +257,7 @@ fn native_owner_comparison_cost() {
     let owner = ctx.build_script(&aux, vec![0x31; 20].into()).unwrap().calc_script_hash();
     let mut observations = vec![];
     // Same width and setup. Only one byte in the unrelated Lock arguments changes.
-    for (first, expected_prefix, cycles) in [(0u8, 0, 14966), (128u8, 1, 14982)] {
+    for (first, expected_prefix, cycles) in [(0u8, 0, 14692), (128u8, 1, 14708)] {
         let mut args = vec![0x32; 20];
         args[..4].copy_from_slice(&[first, 0, 0, 0]);
         let decoy = ctx.build_script(&aux, Bytes::from(args.clone())).unwrap().calc_script_hash();
@@ -271,4 +272,44 @@ fn native_owner_comparison_cost() {
     for field in ["script_hash", "elf_sha256", "stack_bytes", "touched_bytes", "tx_bytes", "exit"] {
         assert_eq!(observations[0][field], observations[1][field]);
     }
+}
+/// Multiple defects are intentional. Remove the earliest failure to expose
+/// the next one. These controls have their own denominator.
+#[test]
+fn rejection_order() {
+    use Variation::*;
+    let overflow = |name, change, setup, code| Order { quote: u128::MAX, setup, ..order(name, code, change) };
+    let cases = [
+        overflow("malformed owner before setup", InvalidOwner, 8, 4),
+        overflow("setup before recipient", WrongReceiver, 8, 9),
+        overflow("recipient before total", WrongReceiver, 0, 6),
+        overflow("total before minimum", Normal, 0, 10),
+        Order { quote: PRICE + 1, ..order("minimum after valid total", 7, Normal) },
+        order("payment complete", 0, Normal),
+        Order { setup: 2, tokens: PRICE - 1, ..order("unit before token amount", 11, WrongUnit) },
+        Order { setup: 2, tokens: PRICE - 1, ..order("amount after correct unit", 12, Normal) },
+        Order { setup: 2, ..order("token payment complete", 0, Normal) },
+        overflow("setup before owner cancellation", OwnerAfter, 1, 9),
+        overflow("owner cancellation before total", OwnerAfter, 0, 0),
+    ];
+    let program = cellscript::compile_file_with_entry_lock(
+        "src/order.cell",
+        cellscript::CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() },
+        "unlock",
+    )
+    .unwrap();
+    program.validate().unwrap();
+    let translated = cellscript::strip_vm_abi_trailer(&program.artifact_bytes);
+    let reference = std::fs::read("target/dex-lock").unwrap();
+    let mut rows = vec![];
+    for spec in cases {
+        let upstream = run(&reference, spec);
+        let cellscript = run(translated, spec);
+        assert_eq!(upstream["exit"], spec.expected_rust_exit, "{}", spec.name);
+        assert_eq!(upstream["tx_bytes"], cellscript["tx_bytes"]);
+        assert_eq!(cellscript["exit"], spec.expected_rust_exit, "{}", spec.name);
+        rows.push(json!({"fixture":spec,"upstream":upstream,"cellscript":cellscript}));
+    }
+    std::fs::write("target/rejection-order.json", serde_json::to_string_pretty(&rows).unwrap() + "\n").unwrap();
+    assert_eq!(serde_json::from_str::<Value>(&std::fs::read_to_string("docs/rejection-order.json").unwrap()).unwrap(), json!(rows));
 }

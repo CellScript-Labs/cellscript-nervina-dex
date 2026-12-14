@@ -18,8 +18,7 @@ git cat-file -e "$baseline^{commit}" || { echo 'Use a full Git clone.' >&2; exit
 mkdir "$work/project"
 git archive "$baseline" | tar -xf - -C "$work/project"
 cd "$work/project"
-ln -s "$root/.deps" .deps
-mkdir -p "$root/.deps"
+"$root/scripts/study-deps.sh" "$root"
 lab=research/mixed-bundle
 unset CARGO_TARGET_DIR
 if [[ -z ${CKB_SDK_REPO:-} ]]; then

@@ -23,8 +23,7 @@ fn balances(transaction: &TransactionView, currency: &packed::Script, expected: 
 
 fn replay_tokens(r: &Value, token_file: &str, supply_exit: i32) -> Value {
     let mut ctx = ledger();
-    let code =
-        [fs::read("target/dex-lock").unwrap(), fs::read("target/artifacts/native.elf").unwrap(), fs::read(token_file).unwrap()];
+    let code = [fs::read("target/dex-lock").unwrap(), fs::read("target/artifacts/native.elf").unwrap(), fs::read(token_file).unwrap()];
     let mut deployment = r["deployment"]["tx"].clone();
     for (i, elf) in code.iter().enumerate() {
         assert_eq!(r["sha256"][i], format!("0x{}", hex::encode(Sha256::digest(elf))));
@@ -92,8 +91,7 @@ fn replay_tokens(r: &Value, token_file: &str, supply_exit: i32) -> Value {
                 groups[["old", "native"][i]] = observe(&ctx, transaction, &lock, ScriptGroupType::Lock, &code[i], true);
             } else {
                 assert_eq!(lock == issuer, name == "issued");
-                wallets +=
-                    cost_trace::measure(&ctx, transaction, &lock, ScriptGroupType::Lock, LIMIT).authoritative_cycles.unwrap();
+                wallets += cost_trace::measure(&ctx, transaction, &lock, ScriptGroupType::Lock, LIMIT).authoritative_cycles.unwrap();
             }
         }
         if name != "posted" {
@@ -101,8 +99,7 @@ fn replay_tokens(r: &Value, token_file: &str, supply_exit: i32) -> Value {
         }
         let total = groups.as_object().unwrap().values().map(|v| v["group_cycles"].as_u64().unwrap()).sum::<u64>();
         assert_eq!(total + wallets, cycles);
-        steps[name] =
-            json!({"cycles":cycles,"tx_bytes":transaction.data().as_slice().len(),"wallet_cycles":wallets,"groups":groups});
+        steps[name] = json!({"cycles":cycles,"tx_bytes":transaction.data().as_slice().len(),"wallet_cycles":wallets,"groups":groups});
         insert(&mut ctx, &r[name], transaction);
     }
 

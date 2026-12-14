@@ -1,6 +1,6 @@
 module nervina::native_order;
 
-private fn paid_tokens(index: u64, unit: Hash, quote: u128) -> bool {
+fn paid_tokens(index: u64, unit: Hash, quote: u128) -> bool {
     let payment = source::output(index);
     if !ckb::cell_has_type(payment) { return false; }
     if ckb::cell_type_hash(payment) != unit { return false; }
@@ -11,7 +11,7 @@ private fn paid_tokens(index: u64, unit: Hash, quote: u128) -> bool {
 }
 
 // Fixed-width terms belong to the posted Cell. Wallets own their witnesses.
-public lock unlock(lock_args owner: Hash, lock_args setup: u8, lock_args quote: u128, lock_args unit: Hash) {
+pub lock unlock(lock_args owner: Hash, lock_args setup: u8, lock_args quote: u128, lock_args unit: Hash) {
     let token = setup == 2 || setup == 6;
     require setup == 0 || setup == 4 || token;
     if !token { require unit == Hash::zero(); }

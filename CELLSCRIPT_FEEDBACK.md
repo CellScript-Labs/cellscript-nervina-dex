@@ -1,5 +1,9 @@
 # CellScript feedback · Nervina DEX
 
+## Default build at [246a0694](compiler.rev)
+
+40 paired numeric exits match, including 25 rejections. See the [VM measurements and replay](docs/DEFAULT.md). The additional ordering fixtures cover competing errors. Keep the typed order design separate when comparing wire layouts and original exit numbers.
+
 ## Authoring v16 · Migration evidence
 
 All 3 selected entries retained their ELF and EffectFacts digests. Rebuild the package interface, typed evidence and scheduling sidecars together. See the [pinned comparison and reproduction](research/authoring-v16/README.md). The scheduler now requires instance binding. Preserve the historical compiler pin when replaying earlier evidence.

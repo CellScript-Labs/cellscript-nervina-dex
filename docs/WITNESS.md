@@ -1,5 +1,7 @@
 # Witness handling and review
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/WITNESS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 [Recorded layouts](witness.json) · [Executable checks](../tests/witness.rs) · [Signed transactions](SIGNED_NODE.md) · [Feedback](../CELLSCRIPT_FEEDBACK.md)
 
 ## This implementation

@@ -43,7 +43,7 @@ fn fresh_native() -> Result<()> {
 fn check_receipts(evidence: Value, current: bool) -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     ensure!(evidence["revision"] == include_str!("../ckb.rev").trim());
-    let mut profiles = vec![("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 5)];
+    let mut profiles = vec![("original", "target/dex-lock", 7), ("cellscript", "target/artifacts/order.elf", 7)];
     if current {
         profiles.push(("native", "target/artifacts/native.elf", 5));
     }
@@ -71,12 +71,9 @@ fn check_receipts(evidence: Value, current: bool) -> Result<()> {
         for (i, step) in ["filled", "cancelled"].iter().enumerate() {
             ensure!(run["posted"]["tx"]["outputs"][i]["lock"]["code_hash"] == run["data_hash"]);
             ensure!(
-                run[*step]["tx"]["inputs"][0]["previous_output"]
-                    == out_point(committed_transaction_hash(&run["posted"])?, i as u64)
+                run[*step]["tx"]["inputs"][0]["previous_output"] == out_point(committed_transaction_hash(&run["posted"])?, i as u64)
             );
-            ensure!(
-                run[*step]["tx"]["cell_deps"][0]["out_point"] == out_point(committed_transaction_hash(&run["deployment"])?, 0)
-            );
+            ensure!(run[*step]["tx"]["cell_deps"][0]["out_point"] == out_point(committed_transaction_hash(&run["deployment"])?, 0));
         }
         let owner = &run["posted"]["tx"]["outputs"][2]["lock"];
         ensure!(*owner == run["deployment"]["tx"]["outputs"][1]["lock"]);
@@ -88,8 +85,7 @@ fn check_receipts(evidence: Value, current: bool) -> Result<()> {
         };
         let order = json!({"code_hash":run["data_hash"],"hash_type":"data2","args":hex0x(&order_args)});
         ensure!(
-            run["posted"]["tx"]["outputs"]
-                == json!([output(PRINCIPAL, &order), output(PRINCIPAL, &order), output(PRINCIPAL, owner)])
+            run["posted"]["tx"]["outputs"] == json!([output(PRINCIPAL, &order), output(PRINCIPAL, &order), output(PRINCIPAL, owner)])
         );
         if current {
             verify_signature(&json!({"tx":run["short_tx"]}), 1, &run["deployment"], 2)?;

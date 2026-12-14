@@ -1,5 +1,7 @@
 # Nervina DEX evidence · 2026-12-12
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/EQUIVALENCE.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 ## Reference and coverage
 
 [Upstream revision](https://github.com/nervina-labs/ckb-dex-contract/tree/87ad26c74958bbc95d458df9133cdc32bfcd386d) · [Entry source](https://github.com/nervina-labs/ckb-dex-contract/blob/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs) · [Entry history](https://github.com/nervina-labs/ckb-dex-contract/commits/87ad26c74958bbc95d458df9133cdc32bfcd386d/contracts/dex-lock/src/entry.rs)

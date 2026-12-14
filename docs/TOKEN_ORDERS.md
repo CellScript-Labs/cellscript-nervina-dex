@@ -1,5 +1,7 @@
 # Filling original and native orders with an existing asset
 
+> Historical study at the [earlier revision](https://github.com/CellScript-Labs/cellscript-nervina-dex/blob/8ae681b2020bd88a81db93f938a6be355a328446/docs/TOKEN_ORDERS.md). Use the [default measurements and signed replay](DEFAULT.md) for the current build.
+
 The issuer creates a token balance **before** the makers post their orders. Alice uses the upstream Rust order Lock. Bob uses the [typed native Lock](../src/native.cell). The buyer can settle both in one transaction using that existing balance. Neither maker nor the issuer signs the fill. Both makers later spend their proceeds together.
 
 We executed this sequence twice with fresh keys on disposable CKB 0.207.0 chains. Each deployment included two different asset programs. [Run A](tokens.json) and [run B](tokens-repeat.json) each contain two setup transactions, eight signed application commits and fourteen rejected dry runs. [Ledger A](token-ledger.json) and [ledger B](token-ledger-repeat.json) reproduce their own complete transactions and exact cycles.
