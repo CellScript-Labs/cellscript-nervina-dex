@@ -1,0 +1,40 @@
+--- a/tests/replay.rs
++++ b/tests/replay.rs
+@@ -43,6 +43,13 @@
+         "code_cell_shannons": occupied.as_u64(),
+         "elf_sha256": vm.program_sha256, "elf_bytes": elf.len(),
+         "exit": observed.exit_code, "group_cycles": observed.authoritative_cycles,
++        "instructions": vm.instructions.values().sum::<u64>(),
++        "syscalls": vm.syscalls,
++        "packed": hex::encode(Sha256::digest(tx.data().as_slice())),
++        "inputs": tx.input_pts_iter().map(|pt| {
++            let (output, data) = context.get_cell(&pt).unwrap();
++            (hex::encode(output.as_slice()), hex::encode(data))
++        }).collect::<Vec<_>>(),
+         "stack_bytes": vm.observed_stack_bytes, "touched_bytes": vm.touched_guest_page_bytes,
+         "tx_bytes": tx.data().as_slice().len(), "script_hash": hex::encode(script.calc_script_hash().as_slice()),
+     })
+--- a/tests/support/orders.rs
++++ b/tests/support/orders.rs
+@@ -150,7 +150,7 @@
+             native
+         }
+     };
+-    let code = ctx.deploy_cell(Bytes::copy_from_slice(elf));
++    let code = fixed_program(&mut ctx, elf);
+     let dex = ctx.build_script(&code, Bytes::from(args)).unwrap();
+     let inputs = match case.change {
+         OwnerCancel => vec![owner.clone(), dex.clone()],
+@@ -166,9 +166,10 @@
+         _ => vec![owner.clone()],
+     };
+     let mut builder = TransactionBuilder::default();
+-    for lock in inputs {
++    for (i, lock) in inputs.into_iter().enumerate() {
+         let cell = packed::CellOutput::new_builder().lock(lock).capacity(PRINCIPAL).build();
+-        let prev = ctx.create_cell(cell, Bytes::new());
++        let prev = coordinate(0x42, i as u32);
++        ctx.create_cell_with_out_point(prev.clone(), cell, Bytes::new());
+         builder = builder.input(packed::CellInput::new_builder().previous_output(prev).build());
+     }
+     for lock in outputs {

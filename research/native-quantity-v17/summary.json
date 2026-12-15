@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "original": {
+      "cases": 35,
+      "accepted": 14,
+      "cycles": 225110,
+      "instructions": 36114,
+      "ecalls": 215,
+      "stack": 3152,
+      "guest": 16384,
+      "frame": 1808,
+      "elf": 5584,
+      "sha": "2f7bafa9648d72655286f0aae5bbc87c376997d3dc017f32746753fb0c28ad39"
+    },
+    "flat": {
+      "cases": 35,
+      "accepted": 14,
+      "cycles": 237359,
+      "instructions": 40007,
+      "ecalls": 215,
+      "stack": 3760,
+      "guest": 16384,
+      "frame": 2416,
+      "elf": 6208,
+      "sha": "ef0f2f8284ea779f3210599c4eec1b22b43448571b0455abdd4e962257510ab9"
+    },
+    "tagged": {
+      "cases": 35,
+      "accepted": 14,
+      "cycles": 225061,
+      "instructions": 36121,
+      "ecalls": 215,
+      "stack": 3152,
+      "guest": 16384,
+      "frame": 1808,
+      "elf": 5576,
+      "sha": "4d813f4501bb9fd55a7caa1bfc4c422ea594e54f69b47d6f4a0090ec6e51027b"
+    }
+  },
+  "taggedDelta": [
+    "name",
+    "cycles_vs_original",
+    "cycles_vs_flat",
+    "stack_vs_original",
+    "stack_vs_flat"
+  ],
+  "diffs": [
+    [
+      "fungible exact",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "fungible one short",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "fungible excess",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "principal missing",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "price plus principal overflows",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "NFT exact",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "NFT one short",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "wide NFT quote",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "token exact wide",
+      1,
+      -898,
+      0,
+      -608
+    ],
+    [
+      "token one short",
+      1,
+      -887,
+      0,
+      -608
+    ],
+    [
+      "token NFT excess",
+      1,
+      -898,
+      0,
+      -608
+    ],
+    [
+      "wrong unit",
+      -2,
+      -660,
+      0,
+      -608
+    ],
+    [
+      "no unit",
+      -2,
+      -654,
+      0,
+      -608
+    ],
+    [
+      "receiver bit",
+      -2,
+      -168,
+      0,
+      -608
+    ],
+    [
+      "reserved bit",
+      -2,
+      -168,
+      0,
+      -608
+    ],
+    [
+      "recipient differs",
+      -2,
+      -186,
+      0,
+      -608
+    ],
+    [
+      "empty owner arguments",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "long owner arguments",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "owner before order",
+      -2,
+      -182,
+      0,
+      -608
+    ],
+    [
+      "owner after order",
+      -2,
+      -194,
+      0,
+      -608
+    ],
+    [
+      "bad setup before cancellation",
+      -2,
+      -168,
+      0,
+      -608
+    ],
+    [
+      "index one",
+      -2,
+      -206,
+      0,
+      -608
+    ],
+    [
+      "payment at wrong index",
+      -2,
+      -198,
+      0,
+      -608
+    ],
+    [
+      "no output at selected index",
+      -2,
+      -192,
+      0,
+      -608
+    ],
+    [
+      "same Lock twice uses first position",
+      -2,
+      -200,
+      0,
+      -608
+    ],
+    [
+      "empty",
+      -2,
+      -158,
+      0,
+      0
+    ],
+    [
+      "short owner",
+      -2,
+      -158,
+      0,
+      0
+    ],
+    [
+      "short quote",
+      -2,
+      -158,
+      0,
+      0
+    ],
+    [
+      "short unit",
+      -2,
+      -158,
+      0,
+      0
+    ],
+    [
+      "trailing field",
+      -2,
+      -158,
+      0,
+      0
+    ],
+    [
+      "unexpected unit",
+      -2,
+      -168,
+      0,
+      -608
+    ],
+    [
+      "high word below",
+      1,
+      -887,
+      0,
+      -608
+    ],
+    [
+      "high word above",
+      1,
+      -898,
+      0,
+      -608
+    ],
+    [
+      "maximum",
+      1,
+      -898,
+      0,
+      -608
+    ],
+    [
+      "zero",
+      1,
+      -898,
+      0,
+      -608
+    ]
+  ]
+}
