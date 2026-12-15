@@ -1,6 +1,6 @@
 {
   "upstream": "87ad26c74958bbc95d458df9133cdc32bfcd386d",
-  "compiler": "246a0694582619ed54f2f2d2f53d1fc730713fe9",
+  "compiler": "ff66ab053e07440c522b0b68929be8cb2570d69d",
   "files": {
     "signed.json": {
       "/cellscript/cancelled": {
@@ -21,7 +21,7 @@
             "output_type": null
           }
         ],
-        "sha256": "09d4968f39bde659a39536b2981ddc6137354228e733bff7ccd87e7efef369c2"
+        "sha256": "9b08039ea3ee39529dd9225087def6cd36af14d4613d35004cf250b4f840960e"
       },
       "/cellscript/deployment": {
         "input_count": 5,
@@ -46,7 +46,7 @@
             "output_type": null
           }
         ],
-        "sha256": "66e133db941f032befa766c8640576a58264f0397b37458eff500bf5d8f49aff"
+        "sha256": "d970430917f3acbbe1e5096f785ff72e86355a9eca8009644e7cd5d6aa46e559"
       },
       "/cellscript/posted": {
         "input_count": 1,
@@ -62,7 +62,7 @@
             "output_type": null
           }
         ],
-        "sha256": "3aff8ebcb8d70f23b77f9f0529243036bc6aae11d4d8cc53bbd11ce65f6ea02e"
+        "sha256": "d0744ec8a795035a9fb378d5a677893cf9e7c295fc5f6a9f55d5cc6add133707"
       },
       "/original/cancelled": {
         "input_count": 2,
@@ -82,7 +82,7 @@
             "output_type": null
           }
         ],
-        "sha256": "837d4e7a9b4ed33d492714b6495896d665cfa0a81ae87e4beab108f88dc4e20f"
+        "sha256": "82658cd055f7f478c5831674311a5ade3af51c25bb29a01f2e14796a70f13a74"
       },
       "/original/deployment": {
         "input_count": 7,
@@ -107,7 +107,7 @@
             "output_type": null
           }
         ],
-        "sha256": "9976112f3a1f30ea6ff3a4d7f4957fd15fe7aa6ac3646c3f5ce39918c3fd9a7b"
+        "sha256": "d305954d5e63f13327009333d51c6127b92dde1d3dc140f07512ee734323b79e"
       },
       "/original/posted": {
         "input_count": 1,
@@ -123,7 +123,7 @@
             "output_type": null
           }
         ],
-        "sha256": "bab95afb1a46c37a8534465a444e186ec6b71020c76f0d89ead177e37500712f"
+        "sha256": "351c4dcb36c70df52ba689fdcdccae8fa4f97ff4acd0b4ba08470d8c31c2bb4e"
       }
     }
   }

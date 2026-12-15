@@ -3,7 +3,7 @@ use super::*;
 
 fn signatures(rows: Value) -> Result<()> {
     ensure!(rows["revision"] == include_str!("../../ckb.rev").trim());
-    for name in ["nervina", "standard"] {
+    for name in ["nervina", "translated", "standard"] {
         let r = &rows[name];
         let setup = &r["deployment"];
         let issued = &r["issued"];

@@ -1,5 +1,11 @@
 # Nervina DEX in CellScript
 
+The [native order Lock](src/native.cell) uses a payload enum for token quantities. The [sample UDT](src/sudt.cell) implements owner issuance, exact amounts and group conservation. [Fourteen paired cases](docs/sudt.json) cover the original errors and the precedence of encoding errors over a sum overflow within the same group.
+
+Two disposable chains executed the same order workflows with three currency programs each, including the translated sUDT. The [first ledger](docs/token-ledger.json) and [second ledger](docs/token-ledger-repeat.json) report individual transactions and script groups. The interoperable Lock retains the upstream encoding. Native orders use a different wire format. See [current measurements](docs/DEFAULT.md).
+
+## Earlier studies
+
 [Signed replay on 0.40](research/checked-v17/) covers 3 entries and 88 proof records in each admission mode. Both modes passed 16 generated SDK tests. The report identifies the programs exercised on a fresh local chain.
 
 **[0.40 default build](docs/DEFAULT.md)** · 40 paired numeric exits match, including 25 rejections. [Signed SDK replay](research/mixed-bundle/)
@@ -22,7 +28,7 @@
 | Original authors | Nervina Labs, including dylan, Dylan Duan, cipher wang and zhangyaning · [Full upstream history](https://github.com/nervina-labs/ckb-dex-contract/commits/87ad26c74958bbc95d458df9133cdc32bfcd386d) |
 | Upstream license | No repository-wide license found at this pin |
 | New implementation | [MIT](LICENSE) · [Attribution and scope](NOTICE.md) |
-| Compiler | [CellScript `246a0694`](https://github.com/CellScript-Labs/CellScript/commit/246a0694582619ed54f2f2d2f53d1fc730713fe9), Edition 2027, authoring v16 |
+| Compiler | [CellScript `ff66ab05`](https://github.com/CellScript-Labs/CellScript/commit/ff66ab053e07440c522b0b68929be8cb2570d69d), Edition 2027, authoring v17 |
 
 ## Maintainer Invitation
 

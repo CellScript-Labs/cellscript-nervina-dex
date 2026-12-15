@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: MIT
+module nervina::sudt;
+
+error TokenError {
+    Panic = -1,
+    AmountEncoding = 12,
+    InvalidAmount = 13,
+}
+use cellscript::checked_bytes::{ByteStatus, type_args};
+
+const MAX_AMOUNT: u128 = 340282366920938463463374607431768211455;
+const WIDTH: u64 = encoded_size::<u128>();
+
+// Non-32-byte arguments disable owner mode without rejecting ordinary transfers.
+fn owner(cell: SourceView) -> bool {
+    if type_args(cell, encoded_size::<Hash>()) != ByteStatus::Ready { return false; }
+    let key = Hash::from_bytes(ckb::cell_type_args32(cell));
+    let inputs = ckb::cell_count(source::input(0));
+    for i in 0..inputs {
+        if ckb::cell_lock_hash(source::input(i)) == key { return true; }
+    }
+    return false;
+}
+
+// The reference collects all cells before summing. A short later cell
+// therefore takes precedence over arithmetic overflow within the group.
+fn check_size(cell: SourceView) {
+    let size = ckb::cell_data_size(cell);
+    require size >= WIDTH else TokenError::AmountEncoding;
+    require size == WIDTH else TokenError::Panic;
+}
+
+fn add(total: u128, cell: SourceView) -> u128 {
+    let lo = ckb::cell_data_u64_le(cell, 0) as u128;
+    let hi = ckb::cell_data_u64_le(cell, encoded_size::<u64>()) as u128;
+    let value = hi * 18446744073709551616 + lo;
+    require value <= MAX_AMOUNT - total else TokenError::Panic;
+    return total + value;
+}
+
+pub action verify() -> u64 {
+    let inputs = ckb::cell_count(source::group_input(0));
+    if inputs > 0 {
+        if owner(source::group_input_view(0)) { return 0; }
+    } else {
+        if owner(source::group_output_view(0)) { return 0; }
+    }
+    for i in 0..inputs { check_size(source::group_input_view(i)); }
+    let mut before: u128 = 0;
+    for i in 0..inputs {
+        before = add(before, source::group_input_view(i));
+    }
+    let outputs = ckb::cell_count(source::group_output(0));
+    for i in 0..outputs { check_size(source::group_output_view(i)); }
+    let mut after: u128 = 0;
+    for i in 0..outputs {
+        after = add(after, source::group_output_view(i));
+    }
+    require after <= before else TokenError::InvalidAmount;
+    return 0;
+}

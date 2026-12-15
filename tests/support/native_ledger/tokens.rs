@@ -150,6 +150,7 @@ fn run(report: Value) -> Value {
     assert_eq!(report["genesis"], "0xb1308c5915db1ae2ed1511f83daf95224bbdef11e226d7054b5720b9efee90d5");
     json!({
       "nervina":replay_tokens(&report["nervina"],"target/sudt",13),
+      "translated":replay_tokens(&report["translated"],"target/artifacts/sudt.elf",13),
       "standard":replay_tokens(&report["standard"],".deps/ckb-sdk-rust/src/test-data/simple_udt",-52)
     })
 }

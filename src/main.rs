@@ -5,11 +5,11 @@ use sha2::{Digest, Sha256};
 use std::fs;
 
 fn main() {
-    for name in ["native", "main", "order"] {
+    for name in ["native", "main", "order", "sudt"] {
         let src = format!("src/{name}.cell");
         let file = Utf8Path::new("target/artifacts").join(format!("{name}.elf"));
         let opts = CompileOptions { target: Some("riscv64-elf".into()), target_profile: Some("ckb".into()), ..Default::default() };
-        let program = if name != "main" {
+        let program = if matches!(name, "native" | "order") {
             cellscript::compile_file_with_entry_lock(src.as_str(), opts, "unlock")
         } else {
             cellscript::compile_file_with_entry_action(src.as_str(), opts, "verify")
